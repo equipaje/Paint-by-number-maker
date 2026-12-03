@@ -118,10 +118,26 @@ input[type=text]{font:inherit;padding:7px 9px;border:1px solid var(--line);borde
 #markBar{padding:6px !important;gap:5px !important}
 #markBar .sep{width:1px;height:28px;background:var(--line);margin:0 2px} #markBar .ok{background:var(--accent);border-color:var(--accent);color:#fff}
 #gapBar{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:none;gap:5px;align-items:center;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:6;white-space:nowrap}
+#cropBox{position:absolute;display:none;border:2px solid #2f7de1;box-shadow:0 0 0 9999px rgba(20,20,20,.45);z-index:5;touch-action:none;cursor:move}
+#cropBox i{position:absolute;width:30px;height:30px;border:4px solid #2f7de1;background:rgba(255,255,255,.6)}
+#cropBox i[data-h=tl]{left:-15px;top:-15px;border-width:4px 0 0 4px} #cropBox i[data-h=tr]{right:-15px;top:-15px;border-width:4px 4px 0 0}
+#cropBox i[data-h=bl]{left:-15px;bottom:-15px;border-width:0 0 4px 4px} #cropBox i[data-h=br]{right:-15px;bottom:-15px;border-width:0 4px 4px 0}
+#cropBar{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:none;gap:6px;align-items:center;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:7;white-space:nowrap;font-size:13px;color:var(--muted)}
+#cropBar button{height:40px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
+#cropBar .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.saveNewRow{display:none} body.canSave .saveNewRow{display:flex}
 #gapBar button{height:40px;min-width:40px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink)}
 #gapBar button[data-g=prev],#gapBar button[data-g=next]{font-size:20px;padding:0}
 #gapBar .ok{background:#e8730c;border-color:#e8730c;color:#fff}
 #gapBar .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+#splitBar{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:none;gap:8px;align-items:center;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:6;white-space:nowrap;font-size:13.5px;color:var(--muted)}
+#splitBar button{height:40px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+#splitBar .ok{background:var(--accent);border-color:var(--accent);color:#fff;width:46px;padding:0}
+.styleTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
+.styleTiles button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px 6px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.styleTiles svg{width:100%;max-width:60px;height:40px;fill:none;stroke:#555;stroke-width:1.6;stroke-linecap:round}
+.styleTiles button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--ink)}
+.styleTiles button.on svg{stroke:var(--accent)}
 #gapCount{font-size:13px;color:var(--muted);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
 #nudgeBar .sep{width:1px;height:28px;background:var(--line);margin:0 3px}
 .stepper b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
@@ -139,12 +155,15 @@ details.prompt textarea{width:100%;height:180px;font:12px/1.4 ui-monospace,Menlo
 #sheetHandle{display:none;justify-content:center;align-items:center;height:22px;margin:-4px 0 4px;cursor:pointer}
 #sheetHandle i{width:38px;height:4px;border-radius:2px;background:#cfc7b8}
 /* ===== full-screen layout: picture + bottom toolbar, everything else in a slide-up sheet ===== */
-#undoFab, #sheetHandle{display:none !important}
+#sheetHandle{display:none !important}
+#histFab{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:5}
+#histFab button{position:static;height:44px;padding:0 14px;font-size:15px;border-radius:22px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);cursor:pointer}
+#histFab button:disabled{opacity:.45;cursor:default}
 aside{position:fixed;z-index:20;background:var(--panel);overflow-y:auto;transition:transform .22s ease;box-shadow:0 -6px 30px rgba(0,0,0,.18)}
 @media (max-width:760px){ aside{left:0;right:0;bottom:0;top:auto;width:auto;max-height:78dvh;border-radius:16px 16px 0 0;border:0;padding:0 14px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%)} }
-@media (min-width:761px){ aside{top:0;right:0;bottom:0;width:360px;border-left:1px solid var(--line);padding:0 16px 30px;transform:translateX(105%)} }
+@media (min-width:761px){ aside{top:var(--hdr,56px);right:0;bottom:0;width:360px;border-left:1px solid var(--line);padding:0 16px 30px;transform:translateX(105%)} }
 aside.open{transform:none}
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:19;display:none}
+#scrim{position:fixed;inset:0;top:var(--hdr,56px);background:rgba(0,0,0,.25);z-index:19;display:none}
 #scrim.on{display:block}
 .sheetHead{position:sticky;top:0;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px;z-index:2;border-bottom:1px solid var(--line);margin-bottom:6px}
 .sheetHead b{font-size:15px}
@@ -163,18 +182,75 @@ aside.open{transform:none}
 .tbinfo{font-size:12.5px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbspace{flex:1}
 #toast{bottom:auto;top:110px}
+/* no accidental text selection, long-press callouts or tap flashes anywhere in the app ... */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* ... except where you type or copy text */
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* the page itself never scrolls or slides; only the picture pans and the sheet scrolls */
+html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none}
+#tb{overflow:hidden}
+.tbrow{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tbrow::-webkit-scrollbar{display:none}
+@media (max-width:400px){ .tbb{padding:0 8px} .tb-seg button{padding:0 7px} }
+
+/* ===== simplified layout (v11) ===== */
+.legacy{display:none !important}
+#marksPanel{display:block !important}
+#marksPanel > p.hint:first-child{display:none}
+header{gap:8px;padding:6px 8px}
+.hbtn{width:40px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;flex:none;color:var(--ink)}
+header .tabs{margin-left:0;flex:1;max-width:420px}
+header .tabs button{flex:1;padding:8px 4px}
+#saveBar{position:static;display:none;align-items:center;gap:6px;margin-left:auto;flex:none}
+#saveBtn{border:1px solid var(--line);background:#fff;border-radius:10px;height:38px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer;box-shadow:none;color:var(--ink)}
+#saveBtn.dirty{background:var(--accent);border-color:var(--accent);color:#fff}
+#saveState{background:none;padding:0}
+@media (max-width:760px){ header h1{display:none} #saveState{display:none} }
+#histFab button{width:46px;padding:0;font-size:20px}
+@media (pointer:coarse){ #zOut,#zIn{display:none} }
+#tb{padding:4px 6px calc(4px + env(safe-area-inset-bottom));min-height:0}
+.tbg{gap:2px}
+.ctx{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;overflow-x:auto;scrollbar-width:none}
+.ctx::-webkit-scrollbar{display:none}
+.ctx > *{flex:none}
+.ctx .tbinfo{flex:1 1 auto;min-width:0}
+.tools{display:flex;gap:2px;border-top:1px solid var(--line);padding-top:4px}
+.tools button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:54px;border:0;background:transparent;border-radius:12px;font:inherit;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;padding:0 2px}
+.tools button i{font-style:normal;font-size:20px;line-height:24px;color:var(--ink)}
+.tools button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tools button.on{background:var(--accent-soft);color:var(--accent)}
+.tools button.on i{color:var(--accent)}
+.tools button:disabled{opacity:.35;cursor:default}
+.tools button.prim{color:var(--accent)}
+.tools button.prim i{color:var(--accent)}
+#tb .tbg{max-width:720px;margin:0 auto}
+#tbHard.on{background:#ffe3c2;border-color:#e8a04a;color:#8a4b00}
+
+/* only the picture zooms: the rest of the page can scroll but never pinch- or double-tap-zoom */
+html, body, body *{touch-action:pan-x pan-y}
+#vp, #vp *{touch-action:none}
+input, select, textarea{font-size:16px !important}   /* iOS zooms into smaller text fields when tapped */
+
+#sizeChip{position:absolute;top:8px;right:8px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:3px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:inherit;font-size:12px;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer;text-align:right;line-height:1.25}
+#sizeChip .stxt{font-weight:600;white-space:nowrap}
+#sizeChip .stxt small{display:block;font-weight:400;color:var(--muted)}
+#sizeChip .sbar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+#sizeChip .sbar i{display:block;height:6px;border:2px solid var(--ink);border-top:0}
+#sizeChip.actual{background:var(--accent);color:#fff;border-color:var(--accent)} #sizeChip.actual .stxt small,#sizeChip.actual .sbar{color:#dfe8f5} #sizeChip.actual .sbar i{border-color:#fff}
 </style>
 </head>
 <body>
 <header>
+  <button id="picBtn" class="hbtn" aria-label="Pictures and page setup">☰</button>
   <h1>Paint-by-Number Maker</h1>
   <div class="tabs" id="tabs">
-    <button data-mode="setup" class="on">Setup</button>
-    <button data-mode="drawing" disabled>Drawing</button>
-    <button data-mode="cells" disabled>Cells</button>
-    <button data-mode="areas" disabled>Areas</button>
-    <button data-mode="preview" disabled>Preview</button>
+    <button data-mode="setup" class="on" hidden>Setup</button>
+    <button data-mode="drawing" disabled>1. Draw</button>
+    <button data-mode="cells" disabled>2. Cells</button>
+    <button data-mode="areas" disabled hidden>Areas</button>
+    <button data-mode="preview" disabled>3. Print</button>
   </div>
+  <div id="saveBar"><span id="saveState"></span><button id="saveBtn">Save</button></div>
 </header>
 <main>
   <div id="vp">
@@ -185,7 +261,10 @@ aside.open{transform:none}
       <span class="sep"></span><button data-n="thin" aria-label="Thinner">−</button><button data-n="thick" aria-label="Thicker">+</button>
       <span class="sep"></span><button data-n="del" class="del" aria-label="Delete line">🗑</button><button data-n="ok" class="ok" aria-label="Done">✓</button>
     </div>
+    <div id="cropBox"><i data-h="tl"></i><i data-h="tr"></i><i data-h="bl"></i><i data-h="br"></i></div>
+    <div id="cropBar"><span id="cropInfo">Drag the corners</span><button data-c="turn" aria-label="Turn the crop box">⟲</button><button data-c="cancel">Cancel</button><button data-c="apply" class="ok">Crop</button></div>
     <div id="gapBar"><button data-g="prev" aria-label="Previous gap">‹</button><span id="gapCount">1 / 1</span><button data-g="next" aria-label="Next gap">›</button><span class="sep"></span><button data-g="fill" class="ok">Fill</button><button data-g="all">Fill all</button><button data-g="close" aria-label="Stop">✕</button></div>
+    <div id="splitBar"><span id="splitInfo">Split</span><button id="splitAgain">↻ Try another</button><button id="splitOk" class="ok" aria-label="Keep this split">✓</button></div>
     <div id="markBar"><button data-m="l" class="arr" aria-label="Move mark left">←</button><button data-m="u" class="arr" aria-label="Move mark up">↑</button><button data-m="d" class="arr" aria-label="Move mark down">↓</button><button data-m="r" class="arr" aria-label="Move mark right">→</button><span class="sep"></span><button id="markDel" class="del" aria-label="Delete mark">🗑</button><button id="markOk" class="ok" aria-label="Done">✓</button></div>
     <svg id="lineOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none"><line id="lineShadow" stroke-linecap="round"/><line id="linePrev" stroke-linecap="round"/></svg>
     <div id="empty"><div class="box">
@@ -194,8 +273,8 @@ aside.open{transform:none}
       <p class="hint" style="margin-top:6px">Use the Setup panel to pick an image, or open one of your saved pictures. Black areas become numbered cells to paint, and white areas stay as they are.</p>
     </div></div>
     <div id="busy">Working…</div>
-    <div id="saveBar"><button id="saveBtn">Save</button><span id="saveState"></span></div>
-    <button id="undoFab" aria-label="Undo" disabled style="display:none">↶ Undo</button>
+    <div id="histFab" style="display:none"><button id="undoFab" aria-label="Undo" disabled>↶</button><button id="redoFab" aria-label="Redo" disabled>↷</button></div>
+    <button id="sizeChip" style="display:none" aria-label="Print size"><span class="sbar"><i></i><b></b></span><span class="stxt"></span></button>
     <div class="zoom" id="zoomBtns" style="display:none">
       <button id="zOut" aria-label="Zoom out">−</button>
       <button id="zFit" aria-label="Fit" style="font-size:12px;font-weight:600">Fit</button>
@@ -212,12 +291,13 @@ aside.open{transform:none}
       <div class="btns"><label class="btn primary file">Choose image…<input type="file" id="file" accept="image/*"></label></div>
       <p class="hint" id="fileInfo">Load a black-and-white drawing, such as one ChatGPT made from your photo. You can adjust it in the next step.</p>
       <label class="row" style="display:block"><span style="display:block;margin-bottom:4px">Name</span><input type="text" id="projName" placeholder="Untitled picture" maxlength="80"></label>
+      <div class="btns saveNewRow"><button class="btn saveNew">Save as a new version…</button></div>
 
       <details class="acc" id="promptAcc">
         <summary>Need a drawing? Get the ChatGPT prompt</summary>
         <p class="hint">ChatGPT turns your photo into the black-and-white drawing. Pick a few options, copy the prompt, then paste it into ChatGPT with your photo.</p>
         <label class="row"><span>Detail</span></label>
-        <div class="seg" id="pDetail"><button data-v="simple">Simple</button><button data-v="balanced" class="on">Balanced</button><button data-v="detailed">Detailed</button></div>
+        <div class="seg" id="pDetail"><button data-v="simple">Simple</button><button data-v="balanced" class="on">Balanced</button><button data-v="calm">Bold</button><button data-v="detailed">Detailed</button></div>
         <label class="row" style="display:block;margin-top:10px"><span style="display:block;margin-bottom:4px">Keep realistic (main subjects)</span><input type="text" id="pKeep" placeholder="e.g. the dog and the handler" maxlength="120"></label>
         <span class="hint" style="display:block;margin-top:8px">Turn into simple patterns:</span>
         <div class="chips" id="pIllus">
@@ -242,19 +322,28 @@ aside.open{transform:none}
       <label class="row"><span>Paper</span>
         <select id="paper">
           <option value="letter">Letter (8.5 × 11)</option>
-          <option value="executive">Executive (7.25 × 10.5)</option>
+          <option value="executive" selected>Executive (7.25 × 10.5)</option>
           <option value="8x10">8 × 10</option>
           <option value="a4">A4</option>
           <option value="half">Half letter (5.5 × 8.5)</option>
         </select></label>
       <label class="row"><span>Margin (in)</span><input type="number" id="margin" value="0.5" min="0.25" max="1.5" step="0.05" style="width:80px"></label>
-      <label class="checkrow"><input type="checkbox" id="trim" checked><span>When the paper is smaller than letter, print it centered on a letter sheet with trim marks</span></label>
-      <div class="btns"><button class="btn" id="build" disabled>Apply page size</button></div>
-      <p class="hint">Changing the page size keeps your drawing adjustments and areas, but the cells are made again.</p>
+      <input type="checkbox" id="trim" checked hidden>
+      <p class="hint">Pages smaller than letter print centred on a letter sheet with a dotted cut line and corner marks, so you can trim it to size.</p>
+      <p class="hint" id="pageNow"></p>
+      <p class="hint">Changing the paper or margin resizes the picture right away. Your drawing, cells and marks all come along. You can also change the paper from the More sheet in Draw or Cells.</p>
     </section>
 
     <!-- DRAWING -->
     <section class="pane" data-pane="drawing">
+      <div class="btns saveNewRow" style="margin-bottom:6px"><button class="btn saveNew">Save as a new version…</button></div>
+      <h2>Paper size</h2>
+      <div class="seg paperPick"><button data-p="executive">Executive</button><button data-p="letter">Letter</button><button data-p="8x10">8 × 10</button><button data-p="a4">A4</button><button data-p="half">Half</button></div>
+      <p class="hint pageNowX"></p>
+      <h2>Crop &amp; enlarge</h2>
+      <p class="hint">Use just part of the picture, so everything prints bigger and is easier to color. Every page prints at the same size: the picture always fills the page, so if the drawing's shape doesn't match the page, a little is trimmed off. Choose which part to keep below.</p>
+      <div class="btns"><button class="btn" id="cropStart">✂ Crop…</button><button class="btn" id="cropReset">Reset crop</button></div>
+      <div id="keepRow" style="display:none;margin-top:10px"><span class="hint" style="display:block;margin-bottom:4px">When trimming to fit the page, keep the…</span><div class="seg" id="keepSeg"></div></div>
       <h2>Quick fixes</h2>
       <p class="hint">Your drawing is used exactly as loaded. Turn on a fix only if it helps, and each one makes a small change.</p>
       <div class="chips fixes" id="fixes">
@@ -270,12 +359,15 @@ aside.open{transform:none}
       <label class="checkrow"><input type="checkbox" id="showChanges"><span>Show changes: <b style="color:#d23c32">red</b> = made black, <b style="color:#3c78e6">blue</b> = made white</span></label>
       <div class="btns"><button class="btn" id="compare">Hold to see original</button><button class="btn" id="resetP">Undo all fixes</button></div>
 
+      <div class="legacy">
       <h2>Touch up by hand</h2>
       <div class="seg" id="drawTool">
         <button data-t="move" class="on">Move</button>
         <button data-t="black">Paint black</button>
         <button data-t="white">Paint white</button>
         <button data-t="clear">Erase</button>
+        <button data-t="straighten">Straighten</button>
+        <button data-t="bold">Thicken</button>
       </div>
       <div id="strokeRow" style="display:none;margin-top:10px">
         <div class="seg" id="strokeMode"><button data-v="free" class="on">Freehand</button><button data-v="line">Straight line</button></div>
@@ -283,17 +375,19 @@ aside.open{transform:none}
       </div>
       <div id="dbrushRow" style="display:none;margin-top:10px">
         <div class="row"><span style="color:var(--muted)">Brush size</span>
-          <span class="stepper"><button id="bsDown" aria-label="Smaller">−</button><b id="bsV">2 mm</b><button id="bsUp" aria-label="Bigger">+</button><i id="bsDot" class="bsdot"></i></span></div>
-        <div class="chips sizes" id="bsPresets"><button data-mm="0.5">0.5 mm</button><button data-mm="1">1 mm</button><button data-mm="2" class="on">2 mm</button><button data-mm="4">4 mm</button><button data-mm="8">8 mm</button></div>
+          <span class="stepper"><button id="bsDown" aria-label="Smaller">−</button><b id="bsV">1 mm</b><button id="bsUp" aria-label="Bigger">+</button><i id="bsDot" class="bsdot"></i></span></div>
+        <div class="chips sizes" id="bsPresets"><button data-mm="0.5">0.5 mm</button><button data-mm="1" class="on">1 mm</button><button data-mm="2">2 mm</button><button data-mm="4">4 mm</button><button data-mm="8">8 mm</button></div>
       </div>
       <p class="hint">Paint black or white to fix spots in the drawing. Erase removes your touch-ups there. Touch-ups stay in place when you change the quick fixes.</p>
       <div class="btns"><button class="btn" id="undo3" disabled>Undo</button></div>
+      </div>
 
-      <h2>Find gaps</h2>
+      <h2>Gaps &amp; hard spots</h2>
       <p class="hint">Finds short breaks in outlines, where filling the break would close a shape off. Highlighted gaps can be filled one at a time or all at once.</p>
       <label class="row"><span>Largest gap to find</span></label>
       <div class="seg" id="gapSize"><button data-v="1">1 mm</button><button data-v="1.5" class="on">1.5 mm</button><button data-v="3">3 mm</button></div>
       <div class="btns" style="margin-top:10px"><button class="btn" id="findGaps">Find gaps</button></div>
+      <p class="hint" style="margin-top:12px">Hard spots are parts too thin to color comfortably with a fine-tip marker: black bits under about 0.9 mm and white gaps under about 0.7 mm. Show them with Thicken → ⚠ Hard spots, then paint over them with Thicken or tap Fix all.</p>
 
       <h2>Save the drawing</h2>
       <div class="btns exportBtns">
@@ -305,22 +399,34 @@ aside.open{transform:none}
       <h2>Cells</h2>
       <label class="row"><span>Pattern</span><select id="defTpl"></select></label>
       <label class="row"><span>Cell size</span><span><input type="range" id="defCell" min="0.3" max="1.2" step="0.05" value="0.55"> <b id="defCellV">0.55</b>″</span></label>
-      <div class="stale" id="staleNote">The drawing changed since the cells were made. Making cells again replaces your splits and merges, but your areas stay.</div>
+      <div class="stale" id="staleNote">The drawing changed since the cells were made. When you open Cells, only the cells where the drawing changed are updated. Your other edits stay.</div>
       <div class="btns" style="margin-top:10px"><button class="btn primary" id="makeCells">Make cells →</button></div>
     </section>
 
     <!-- CELLS -->
     <section class="pane" data-pane="cells">
-      <div class="seg" id="cellTool"><button data-t="cells" class="on">Edit cells</button><button data-t="marks">Edit marks</button></div>
+      <div class="btns saveNewRow" style="margin-bottom:6px"><button class="btn saveNew">Save as a new version…</button></div>
+      <h2>Paper size</h2>
+      <div class="seg paperPick"><button data-p="executive">Executive</button><button data-p="letter">Letter</button><button data-p="8x10">8 × 10</button><button data-p="a4">A4</button><button data-p="half">Half</button></div>
+      <p class="hint pageNowX"></p>
+      <h2>Cell shapes</h2>
+      <div class="styleTiles" id="styleTiles"><button data-v="simple"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M2 2h26v20H2zM28 2h30v14H28zM28 16h30v26H28zM2 22h26v20H2z"/></svg><span>Simple</span></button><button data-v="curvy"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M2 2h56v40H2z"/><path d="M28 2c-6 8 6 14 0 20s4 14 0 20M2 22c10-5 16 4 26 0s20-8 30-2"/></svg><span>Curved</span></button><button data-v="organic"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 8c8-4 16 2 22-2s18 0 18 8-6 10-2 16-10 10-20 6-16 4-18-6 4-12 2-22z" /><path d="M16 6c-2 10 6 14 4 28M28 8c4 8-4 12 2 18s14 4 16 2"/></svg><span>Organic</span></button><button data-v="circles"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="10" cy="12" r="10"/><circle cx="30" cy="12" r="10"/><circle cx="50" cy="12" r="10"/><circle cx="20" cy="26" r="10"/><circle cx="40" cy="26" r="10"/><circle cx="10" cy="40" r="10"/><circle cx="30" cy="40" r="10"/><circle cx="50" cy="40" r="10"/></svg><span>Circles</span></button><button data-v="clouds"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M4 22c0-6 6-8 9-5 1-6 10-7 12-1 4-3 10 0 8 6M30 20c1-6 9-7 11-2 3-4 10-2 10 4 4 0 6 6 2 8M8 38c0-6 7-7 9-3 2-6 11-6 12 0 4-2 9 1 7 6"/></svg><span>Clouds</span></button><button data-v="geometric"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M0 10L60 30M10 0L30 44M0 36L60 4M44 0L56 44M0 22L60 18"/></svg><span>Geometric</span></button></div>
+      <div class="row"><span style="color:var(--muted)">Cell size</span>
+        <span class="stepper"><button id="stSizeDn" aria-label="Smaller cells">−</button><b id="stSizeV">0.55″</b><button id="stSizeUp" aria-label="Bigger cells">+</button></span></div>
+      <label class="checkrow" id="stAreasRow" style="display:none"><input type="checkbox" id="stAreas"><span>Also use this for my custom areas</span></label>
+      <div class="btns"><button class="btn primary" id="stApply">Remake cells in this style</button></div>
+      <p class="hint">Remakes the cells across the whole picture. Your splits, merges, smoothing and moved marks are replaced, and Undo can bring them back.</p>
+      <div class="legacy"><div class="seg" id="cellTool"><button data-t="cells" class="on">Edit cells</button><button data-t="marks">Edit marks</button></div></div>
+      <h2>Marks</h2>
       <div id="marksPanel" style="display:none">
         <p class="hint">Drag a mark to move it inside its cell. Tap a mark to select it, then delete it. Tap inside a cell without a mark to add one there.</p>
         <label class="row"><span>Mark style</span></label>
         <div class="seg" id="markStyle"><button data-v="x" class="on">× Cross</button><button data-v="o">○ Circle</button></div>
         <div class="btns" style="margin-top:10px"><button class="btn" id="resetMarks">Reset all marks</button></div>
       </div>
-      <div id="cellsPanel">
+      <div id="cellsPanel" class="legacy">
       <h2>Edit cells</h2>
-      <p class="hint">Tap cells to select them. Drag to move around, and pinch or use the buttons to zoom.</p>
+      <p class="hint">Tap a cell to select it. To select several, turn on Multi in the toolbar (or Shift-click on a computer). Drag to move around, pinch to zoom, and press and hold to preview.</p>
       <div id="selInfo" class="stat"></div>
       <div class="btns" style="margin:8px 0">
         <button class="btn" id="split2" disabled>Split in 2</button>
@@ -335,12 +441,15 @@ aside.open{transform:none}
       <p class="hint">Merge joins the selected cells. With a single cell selected, it merges into the neighbor it shares the most edge with.</p>
       </div>
       <label class="checkrow"><input type="checkbox" id="tint" checked><span>Shade the areas to paint, so it's easy to tell them apart</span></label>
-      <h2>History</h2>
-      <div class="btns"><button class="btn" id="undo1" disabled>Undo</button></div>
+      <div class="legacy"><div class="btns"><button class="btn" id="undo1" disabled>Undo</button></div></div>
+      <h2>Patterns for parts of the picture</h2>
+      <p class="hint">Give the sky, the floor or a crowd its own cell pattern.</p>
+      <div class="btns"><button class="btn" id="goAreas">Set up areas →</button></div>
       <div class="stat" id="cellCount" style="margin-top:10px"></div>
       <h2>Save</h2>
       <div class="btns exportBtns">
-        <button class="btn primary" data-export="pdf">Page PDF</button>
+        <button class="btn primary" data-export="print">🖨 Print page</button>
+        <button class="btn" data-export="pdf">Page PDF</button>
         <button class="btn" data-export="png">Page PNG</button>
         <button class="btn" data-export="key">Finished picture</button>
       </div>
@@ -351,7 +460,7 @@ aside.open{transform:none}
     <section class="pane" data-pane="areas">
       <h2>Areas</h2>
       <p class="hint">Give part of the picture, like the sky, the floor or a crowd, its own cut pattern. Pick an area, then tap a black shape to add all of it, or brush over cells. The brush always adds whole cells.</p>
-      <div class="seg" id="areaTool">
+      <div class="seg legacy" id="areaTool">
         <button data-t="fill" class="on">Tap a shape</button>
         <button data-t="brush">Brush</button>
         <button data-t="erase">Erase</button>
@@ -359,17 +468,19 @@ aside.open{transform:none}
       </div>
       <label class="row" id="brushRow"><span>Brush size</span><span><input type="range" id="brush" min="0.1" max="1.5" step="0.05" value="0.4"> <b id="brushV">0.4</b>″</span></label>
       <div id="areaList"></div>
-      <div class="btns"><button class="btn" id="addArea">+ New area</button><button class="btn" id="undo2" disabled>Undo</button></div>
+      <div class="btns"><button class="btn" id="addArea">+ New area</button><button class="btn legacy" id="undo2" disabled>Undo</button></div>
       <p class="hint">Changing the pattern of "Whole picture" redoes the cells everywhere that isn't in another area, including your edits there.</p>
     </section>
 
     <!-- PREVIEW -->
     <section class="pane" data-pane="preview">
+      <div class="btns saveNewRow" style="margin-bottom:6px"><button class="btn saveNew">Save as a new version…</button></div>
       <h2>Finished look</h2>
       <p class="hint">This is how the page looks once every numbered cell is painted.</p>
       <h2>Save</h2>
       <div class="btns exportBtns">
-        <button class="btn primary" data-export="pdf">Page PDF</button>
+        <button class="btn primary" data-export="print">🖨 Print page</button>
+        <button class="btn" data-export="pdf">Page PDF</button>
         <button class="btn" data-export="png">Page PNG</button>
         <button class="btn" data-export="key">Finished picture</button>
       </div>
@@ -380,46 +491,53 @@ aside.open{transform:none}
 <div id="scrim"></div>
 <nav id="tb">
   <div class="tbg" data-for="setup">
-    <div class="tbrow"><button class="tbb primary" id="tbChoose">Choose image…</button><span class="tbspace"></span><button class="tbb tbMore">⋯ More</button></div>
-    <div class="tbrow"><span class="tbinfo">Load a black-and-white drawing to start.</span></div>
+    <div class="ctx"><span class="tbinfo">Pick a black-and-white drawing, or open a saved picture.</span></div>
+    <div class="tools"><button id="tbChoose" class="prim"><i>＋</i><span>Choose image</span></button><button class="tbMore"><i>⋯</i><span>Options</span></button></div>
   </div>
   <div class="tbg" data-for="drawing">
-    <div class="tbrow">
-      <div class="tb-seg" id="tbDraw"><button data-t="move">✋ Move</button><button data-t="black">● Black</button><button data-t="white">○ White</button></div>
+    <div class="ctx">
       <div class="tb-seg" id="tbStroke"><button data-v="free">〰 Free</button><button data-v="line">╱ Line</button></div>
-    </div>
-    <div class="tbrow">
-      <div class="tbsize" id="tbSize"><button class="tbb" id="tbSizeDn" aria-label="Smaller brush">−</button><b id="tbSizeV">2 mm</b><button class="tbb" id="tbSizeUp" aria-label="Bigger brush">+</button></div>
+      <div class="tbsize" id="tbSize"><button class="tbb" id="tbSizeDn" aria-label="Smaller brush">−</button><b id="tbSizeV">1 mm</b><button class="tbb" id="tbSizeUp" aria-label="Bigger brush">+</button></div>
       <span class="tbinfo" id="tbDrawInfo"></span>
-      <button class="tbb" id="tbGaps">Gaps</button>
-      <button class="tbb tbUndo">↶ Undo</button><button class="tbb tbMore">⋯ More</button>
+      <button class="tbb" id="tbHard" aria-pressed="false">⚠ Hard spots</button>
+      <button class="tbb primary" id="tbHardFix">Fix all</button>
+    </div>
+    <div class="tools" id="tbDraw">
+      <button data-t="move"><i>✋</i><span>Move</span></button>
+      <button data-t="black"><i>●</i><span>Black</span></button>
+      <button data-t="white"><i>○</i><span>White</span></button>
+      <button data-t="straighten"><i>📏</i><span>Straight</span></button>
+      <button data-t="bold"><i>🖍</i><span>Thicken</span></button>
+      <button id="tbGaps"><i>⛶</i><span>Gaps</span></button>
+      <button class="tbMore"><i>⋯</i><span>More</span></button>
     </div>
   </div>
   <div class="tbg" data-for="cells">
-    <div class="tbrow">
-      <div class="tb-seg" id="tbCellTool"><button data-t="cells">Cells</button><button data-t="marks">× Marks</button></div>
-      <span id="tbCellActs" style="display:flex;gap:6px"><button class="tbb" id="tbSplit2">Split 2</button><button class="tbb" id="tbSplit3">Split 3</button><button class="tbb" id="tbSmooth">Smooth</button></span>
-      <span class="tbinfo" id="tbMarkHint">Drag a mark, or tap it to nudge or delete</span>
-    </div>
-    <div class="tbrow">
+    <div class="ctx">
       <span class="tbinfo" id="tbSelInfo"></span>
+      <span class="tbinfo" id="tbMarkHint">Drag a mark, or tap it to nudge or delete</span>
+      <button class="tbb" id="tbMulti" aria-pressed="false">Multi-select</button>
       <button class="tbb" id="tbDesel">Deselect</button>
-      <button class="tbb tbUndo">↶ Undo</button><button class="tbb tbMore">⋯ More</button>
+    </div>
+    <div class="tools">
+      <span id="tbCellTool" style="display:contents"><button data-t="cells"><i>☐</i><span>Select</span></button><button data-t="marks"><i>×</i><span>Marks</span></button></span>
+      <span id="tbCellActs" style="display:contents"><button id="tbSplit2"><i>◫</i><span>Split 2</span></button><button id="tbSplit3"><i>▥</i><span>Split 3</span></button><button id="tbSmooth"><i style="font-weight:700">∿</i><span>Smooth</span></button><button id="tbMerge"><i>⊔</i><span>Merge</span></button></span>
+      <button class="tbMore"><i>⋯</i><span>More</span></button>
     </div>
   </div>
   <div class="tbg" data-for="areas">
-    <div class="tbrow"><div class="tb-seg" id="tbArea"><button data-t="fill">Tap shape</button><button data-t="brush">Brush</button><button data-t="erase">Erase</button><button data-t="pan">Move</button></div></div>
-    <div class="tbrow"><span class="tbinfo" id="tbAreaInfo"></span><button class="tbb tbUndo">↶ Undo</button><button class="tbb tbMore">⋯ More</button></div>
+    <div class="ctx"><span class="tbinfo" id="tbAreaInfo"></span><button class="tbb primary" id="tbAreaDone">Done</button></div>
+    <div class="tools"><span id="tbArea" style="display:contents"><button data-t="fill"><i>👆</i><span>Tap shape</span></button><button data-t="brush"><i>🖌</i><span>Brush</span></button><button data-t="erase"><i>⌫</i><span>Erase</span></button><button data-t="pan"><i>✋</i><span>Move</span></button></span><button class="tbMore"><i>⋯</i><span>Areas</span></button></div>
   </div>
   <div class="tbg" data-for="preview">
-    <div class="tbrow"><button class="tbb primary" id="tbPdf">Save page PDF</button><button class="tbb" id="tbKey">Finished PNG</button></div>
-    <div class="tbrow"><span class="tbspace"></span><button class="tbb tbUndo">↶ Undo</button><button class="tbb tbMore">⋯ More</button></div>
+    <div class="ctx"><span class="tbinfo" id="pvInfo">How the page looks once it's all colored in.</span></div>
+    <div class="tools"><button id="tbPrint" class="prim"><i>🖨</i><span>Print</span></button><button id="tbPdf"><i>⤓</i><span>Save PDF</span></button><button id="tbKey"><i>🖼</i><span>Finished PNG</span></button><button class="tbMore"><i>⋯</i><span>More</span></button></div>
   </div>
 </nav>
 <div id="toast"></div>
 <div id="nameDlg" class="dlgwrap"><form class="card" id="nameForm">
-  <p style="font-weight:600;margin:0 0 4px">Name this picture</p>
-  <p class="hint" style="margin:0 0 10px">It’s how you’ll find it later under Your pictures.</p>
+  <p style="font-weight:600;margin:0 0 4px" id="nameTitle">Name this picture</p>
+  <p class="hint" style="margin:0 0 10px" id="nameHint">It’s how you’ll find it later under Your pictures.</p>
   <input type="text" id="nameInput" maxlength="80" placeholder="e.g. Dog show" autocomplete="off" enterkeyhint="done">
   <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="nameNo">Cancel</button><button type="submit" class="btn primary">Save</button></div>
 </form></div>
@@ -435,7 +553,7 @@ aside.open{transform:none}
 const DPI = 200;              // working resolution of the drawing
 const EXPORT_SCALE = 2;       // pages are saved at 400 dpi (smooth lines)
 const PAPERS = {letter:[8.5,11], executive:[7.25,10.5], "8x10":[8,10], a4:[8.27,11.69], half:[5.5,8.5]};
-const TEMPLATES = {organic:"Organic blobs", circles:"Circles (scales)", clouds:"Clouds", geometric:"Geometric"};
+const TEMPLATES = {simple:"Simple shapes", curvy:"Simple, curved", organic:"Organic blobs", circles:"Circles (scales)", clouds:"Clouds", geometric:"Geometric"};
 const AREA_COLORS = ["#e4572e","#1f9e89","#f0a202","#7b4fb0","#2e86de","#6aa84f","#d6457c","#8c6d46"];
 const DOT_R_IN = 0.022, CRUMB_R_IN = 0.045;
 
@@ -506,16 +624,45 @@ function boxBlur(src, W, H, r){
 }
 
 /* ---------------- stage 1: drawing -> clean black/white mask ---------------- */
+/* the part of the source drawing in use: all of it unless it's been cropped (Crop & enlarge) */
+/* Every page prints at the same size: the picture always fills the page's printable area exactly.
+   So the part of the drawing used (the crop) always has the printable area's shape. With no crop
+   chosen, it's the biggest such piece from the middle of the drawing; a chosen crop is widened (or
+   narrowed) to the page's shape around its centre. */
+let srcCrop = null;
+function fitAR(r, AR, SW, SH){
+  let w = r.w, h = r.h; if (w/h < AR) w = h*AR; else h = w/AR;
+  if (w > SW){ w = SW; h = w/AR; } if (h > SH){ h = SH; w = h*AR; }
+  const x = Math.max(0, Math.min(SW-w, r.x + r.w/2 - w/2)), y = Math.max(0, Math.min(SH-h, r.y + r.h/2 - h/2));
+  return {x, y, w, h};
+}
+function cropRect(){
+  const SW = srcImg.naturalWidth, SH = srcImg.naturalHeight;
+  if (srcCrop) return fitAR(srcCrop, pageAR(srcCrop.w >= srcCrop.h), SW, SH);
+  return autoCrop(SW, SH);
+}
+/* No crop chosen: trim what doesn't fit equally from both ends. "Keep top / middle / bottom" (or
+   left / middle / right) under More moves that trim for pictures where one end matters more. */
+function autoCrop(SW, SH, ax = 0.5, ay = 0.5){
+  const AR = pageAR(SW >= SH); let w = SW, h = SW/AR; if (h > SH){ h = SH; w = SH*AR; }
+  return {x:(SW-w)*ax, y:(SH-h)*ay, w, h};
+}
+/* the old default, trimmed equally top and bottom: pictures saved with it get the new default */
+function centredCrop(SW, SH){
+  const AR = pageAR(SW >= SH); let w = SW, h = SW/AR; if (h > SH){ h = SH; w = SH*AR; }
+  return {x:(SW-w)/2, y:(SH-h)/2, w, h};
+}
+const usedCrop = () => (S && S.geo && S.geo.crop) || {x:0, y:0, w:srcImg.naturalWidth, h:srcImg.naturalHeight};
 function pageGeometry(){
-  const [pw0, ph0] = PAPERS[$("#paper").value];
-  const landscape = srcImg.naturalWidth > srcImg.naturalHeight;
+  const [pw0, ph0] = PAPERS[$("#paper").value], cr = cropRect();
+  const landscape = cr.w > cr.h;
   const pw = landscape ? Math.max(pw0,ph0) : Math.min(pw0,ph0);
   const ph = landscape ? Math.min(pw0,ph0) : Math.max(pw0,ph0);
   const m = Math.max(0.2, +$("#margin").value || 0.5);
   const bw = pw - 2*m, bh = ph - 2*m;
-  const ar = srcImg.naturalWidth / srcImg.naturalHeight;
+  const ar = cr.w / cr.h;
   let dw = bw, dh = bw / ar; if (dh > bh){ dh = bh; dw = bh * ar; }
-  return {pw, ph, dw, dh, landscape};
+  return {pw, ph, dw, dh, landscape, crop: cr};
 }
 const DEFAULT_P = {raw:false, thr:128, bold:0, simp:0, smooth:0, speck:0, minWhite:0, minBlack:0};
 /* the quick fixes and their gentle, fixed strengths */
@@ -528,10 +675,15 @@ function buildGray(geo){
   const c = document.createElement("canvas"); c.width=W; c.height=H;
   const x = c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,H);
   x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
-  x.drawImage(srcImg, 0, 0, W, H);
+  const cr = geo.crop || {x:0, y:0, w:srcImg.naturalWidth, h:srcImg.naturalHeight};
+  x.drawImage(srcImg, cr.x, cr.y, cr.w, cr.h, 0, 0, W, H);
   const px = x.getImageData(0,0,W,H).data, gray = new Uint8Array(W*H);
   for (let i=0;i<W*H;i++){ const a=px[i*4+3]/255; gray[i] = Math.round(Math.max(px[i*4],px[i*4+1],px[i*4+2])*a + 255*(1-a)); }
-  return {W, H, gray, srcPx: W / srcImg.naturalWidth};
+  // Enlarged (a crop, or a small drawing): soften slightly so the black/white edges come out as smooth
+  // curves instead of the source's pixel steps
+  const up = W / cr.w;
+  if (up > 1.25){ const r = Math.max(1, Math.round(up*0.35)), b = boxBlur(gray, W, H, r); for (let i=0;i<W*H;i++) gray[i] = Math.round(b[i]); }
+  return {W, H, gray, srcPx: up};
 }
 /* gray -> clean black/white, using the Drawing sliders (all sizes in real mm) */
 function computeBase(){
@@ -672,6 +824,17 @@ function computeStats(){
   const x0=new Int32Array(n).fill(1e9), y0=new Int32Array(n).fill(1e9), x1=new Int32Array(n).fill(-1), y1=new Int32Array(n).fill(-1);
   for (let i=0;i<N;i++){ const l=labels[i]; if(!l) continue; area[l]++; if (d2[i]>best[l]){best[l]=d2[i];pos[l]=i;}
     const x=i%W, y=(i-x)/W; if(x<x0[l])x0[l]=x; if(x>x1[l])x1[l]=x; if(y<y0[l])y0[l]=y; if(y>y1[l])y1[l]=y; }
+  // The mark goes in the middle of the roomiest part, not wherever the first widest pixel happened to
+  // be (in a long strip that's often an end). Take the core of the cell (the pixels with nearly the
+  // most room, or room enough for a full mark) and put the mark at the core pixel nearest its centre.
+  const need = (1.16*DOT_R_IN*DPI + MARK_LW*DPI/2 + 0.85)**2, thr = new Float32Array(n);
+  for (let l=1;l<n;l++) thr[l] = best[l] > 0 ? Math.max(0.64*best[l], Math.min(need, best[l]*0.999)) : 1e9;
+  const sx=new Float64Array(n), sy=new Float64Array(n), sc=new Int32Array(n);
+  for (let i=0;i<N;i++){ const l=labels[i]; if (!l || d2[i] < thr[l]) continue; const x=i%W; sx[l]+=x; sy[l]+=(i-x)/W; sc[l]++; }
+  const bd=new Float64Array(n).fill(Infinity);
+  for (let l=1;l<n;l++) if (sc[l]){ sx[l]/=sc[l]; sy[l]/=sc[l]; }
+  for (let i=0;i<N;i++){ const l=labels[i]; if (!l || !sc[l] || d2[i] < thr[l]) continue;
+    const x=i%W, y=(i-x)/W, dd=(x-sx[l])**2+(y-sy[l])**2; if (dd < bd[l]){ bd[l]=dd; pos[l]=i; } }
   S.stats = {area, best, pos, x0, y0, x1, y1};
 }
 
@@ -719,13 +882,24 @@ function splitSprawl(filter){
   splitDisconnected();
 }
 
-function mergeCrumbs(filter){
-  const rmin = CRUMB_R_IN*DPI;
+let crumbKeep = null;     // set while making Simple-shapes cells: pieces kept apart to stay simple
+function mergeCrumbs(filter, tinyOnly){
+  const rmin = CRUMB_R_IN*DPI, sliverMax = 1.5/25.4*DPI;
+  // how thick the black shape is at each pixel (distance to the white paper)
+  const {W:W0,H:H0,black:bk} = S, white = new Uint8Array(W0*H0); for (let i=0;i<white.length;i++) white[i] = bk[i] ? 0 : 1;
+  const dBlack = edt2(white, W0, H0);
   for (let iter=0; iter<5; iter++){
     computeStats(); const st=S.stats, {W,H,labels}=S, N=W*H;
     const bad = new Uint8Array(S.next);
+    // thickest point of the black shape under each cell
+    const thick = new Float32Array(S.next);
+    for (let i=0;i<N;i++){ const l=labels[i]; if (l && dBlack[i]>thick[l]) thick[l]=dBlack[i]; }
     let any = false;
-    for (let l=1;l<st.area.length;l++){ if(!st.area[l]||!filter(l)) continue; if (Math.sqrt(Math.max(st.best[l],0)) < rmin || st.area[l] < 0.3*targetPx(l)){ bad[l]=1; any=true; } }
+    for (let l=1;l<st.area.length;l++){ if(!st.area[l]||!filter(l)) continue;
+      const r = Math.sqrt(Math.max(st.best[l],0)), rb = Math.sqrt(thick[l]);
+      const sliver = r < sliverMax && r < 0.45*rb;     // much thinner than the shape it's in: a cut runs alongside an edge
+      const isBad = tinyOnly ? (st.area[l] < 0.05*targetPx(l) || r < 2.5) : (r < rmin || st.area[l] < 0.3*targetPx(l) || sliver);
+      if (isBad && !(crumbKeep && crumbKeep.has(l))){ bad[l]=1; any=true; } }
     if (!any) break;
     const cnt = new Map();
     // shared border length, strongly preferring neighbours in the same area
@@ -740,6 +914,24 @@ function mergeCrumbs(filter){
     const find = x => { while(parent[x]!==x){ parent[x]=parent[parent[x]]; x=parent[x]; } return x; };
     const order = [...bestN.keys()].sort((a,b)=>st.area[a]-st.area[b]);
     let changed=false;
+    if (crumbKeep){
+      // Simple shapes: merge a small piece into its neighbour only if the result is still a simple,
+      // hole-free shape (or the piece is too tiny to colour on its own). Merges happen right away.
+      const bx = l => [st.x0[l], st.y0[l], st.x1[l], st.y1[l]], boxes = new Map(), mm = DPI/25.4;
+      const boxOf = l => boxes.get(l) || bx(l);
+      for (const a of order){
+        const b = find(bestN.get(a)[0]); if (b===a) continue;
+        const r = Math.sqrt(Math.max(st.best[a],0)), tiny = st.area[a] < 0.06*targetPx(a) || r < 1;
+        const A = boxOf(a), Bb = boxOf(b), U = [Math.min(A[0],Bb[0]), Math.min(A[1],Bb[1]), Math.max(A[2],Bb[2]), Math.max(A[3],Bb[3])];
+        const before = tiny ? null : shapeInfo(b, Bb, mm);
+        const px = []; for (let y=A[1];y<=A[3];y++) for (let x=A[0];x<=A[2];x++){ const i=y*W+x; if (labels[i]===a){ labels[i]=b; px.push(i); } }
+        if (!tiny){ const after = shapeInfo(b, U, mm);
+          if ((after.hole && !before.hole) || after.solidity < 0.6 || after.solidity < before.solidity - 0.08){ for (const i of px) labels[i]=a; crumbKeep.add(a); continue; } }
+        parent[a] = b; boxes.set(b, U); changed = true;
+      }
+      if (!changed) break;
+      continue;
+    }
     for (const a of order){ const b=bestN.get(a)[0]; const ra=find(a), rb=find(b); if (ra!==rb){ parent[ra]=rb; changed=true; } }
     if (!changed) break;
     for (let i=0;i<N;i++){ const l=labels[i]; if(l) labels[i]=find(l); }
@@ -755,6 +947,8 @@ function unifyAreas(){
 /* (re)make the cells of one area. clip = optional [x0,y0,x1,y1] box or a pixel mask, to limit relabeling */
 function genArea(aid, clip){
   const a = areaById(aid); if (!a) return;
+  if (a.template === "simple") return simpleArea(a, clip);
+  if (a.template === "curvy"){ const first = S.next; simpleArea(a, clip, true); curveCuts(first, a); return; }
   const {W,H,black,areaOf,labels} = S, N=W*H;
   let bx0=W,by0=H,bx1=-1,by1=-1;
   for (let i=0;i<N;i++){ if (black[i] && areaOf[i]===aid){ const x=i%W,y=(i-x)/W; if(x<bx0)bx0=x; if(x>bx1)bx1=x; if(y<by0)by0=y; if(y>by1)by1=y; } }
@@ -777,6 +971,174 @@ function genArea(aid, clip){
   mergeCrumbs(l => l >= first);
 }
 
+/* ---- Simple shapes ----
+   Instead of laying a pattern over the drawing, each black shape is cut up by its own outline:
+   white islands inside it are opened up first (two short cuts from the island to the outside, so you
+   never colour a ring around a white bit), then anything too big or too sprawling is cut at its
+   narrowest point, again and again, until every cell is a compact, simple piece about the chosen
+   size. Cuts are short and straight, so the cells read clearly. */
+function simpleArea(a, clip, noMerge){
+  const {W,H,black,areaOf,labels} = S, N=W*H, target=(a.cell*DPI)**2, mm=DPI/25.4;
+  const inClip = !clip ? (()=>true) : clip.length===4 ? ((x,y) => x>=clip[0] && x<=clip[2] && y>=clip[1] && y<=clip[3]) : ((x,y) => clip[y*W+x]===1);
+  const work = new Uint8Array(N); let any=false;
+  for (let i=0;i<N;i++){ if (black[i] && areaOf[i]===a.id){ const x=i%W, y=(i-x)/W; if (inClip(x,y)){ work[i]=1; labels[i]=0; any=true; } } }
+  if (!any) return;
+  const first = S.next, stack = new Int32Array(N), queue = [];
+  for (let i0=0;i0<N;i0++){ if (!work[i0] || labels[i0]) continue;
+    const nl=S.next++; let sp=0; stack[sp++]=i0; labels[i0]=nl; let x0=W,y0=H,x1=-1,y1=-1;
+    while (sp){ const p=stack[--sp], x=p%W, y=(p-x)/W; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+      for (const q of [x>0?p-1:-1, x<W-1?p+1:-1, y>0?p-W:-1, y<H-1?p+W:-1]) if (q>=0 && work[q] && !labels[q]){ labels[q]=nl; stack[sp++]=q; } }
+    queue.push([nl, [x0,y0,x1,y1]]); }
+  const boxOf = (l, b) => { let x0=W,y0=H,x1=-1,y1=-1; for (let y=b[1];y<=b[3];y++) for (let x=b[0];x<=b[2];x++) if (labels[y*W+x]===l){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } return x1<0 ? null : [x0,y0,x1,y1]; };
+  let guard = 0;
+  while (queue.length && guard++ < 20000){
+    const [l, box] = queue.pop(); const info = shapeInfo(l, box, mm);
+    if (!info.area) continue;
+    let pieces = null;
+    const km = k => { const keep=S.stats; S.stats = statsBox(l, box); const r = kmeansSplit(l, k, mulberry(l*7+k)); S.stats = keep; return partsOf(r, box); };
+    if (info.area > 6*target) pieces = km(Math.min(12, Math.max(2, Math.round(info.area/(3*target)))));   // big: rough chunks first
+    else {
+      if (info.hole) pieces = openHole(l, box, info.hole, mm);
+      // too big, sprawling, or a branching web of thin bars (a window frame, a grid): cut it up
+      if (!pieces && (info.area > 1.45*target || (info.solidity < 0.72 && info.area > 0.4*target) || (info.solidity < 0.55 && info.area > 0.1*target))){
+        // thin, branching shapes need the full detail or their bars vanish on the coarse search grid
+        pieces = neckCut(l, box, 0, info.solidity < 0.55 ? Math.min(info.area, 6000) : 1500);
+        if (!pieces && (info.area > 1.45*target || info.hole)) pieces = km(2);
+      }
+    }
+    if (pieces) for (const q of new Set(pieces)){ const b = boxOf(q, box); if (b) queue.push([q, b]); }
+  }
+  splitDisconnected(); computeStats();
+  if (!window.__noCrumbs && !noMerge){ crumbKeep = new Set(); try { mergeCrumbs(l => l >= first); } finally { crumbKeep = null; } }
+}
+/* Simple, curved: the same simple cells, then their straight cuts are bent into gentle curves by a
+   smooth wobble. Only the cuts move; the drawing's outlines stay exactly where they are. */
+function curveCuts(first, a){
+  const {W,H,labels,black} = S, N=W*H, c = a.cell*DPI, g = c*1.4, amp = c*0.5, rand = mulberry(a.seed*977+13);
+  // which black shape each pixel is in, so a cut never borrows a label from across a white gap
+  const comp = new Int32Array(N), st = new Int32Array(N); let nc=0;
+  for (let i0=0;i0<N;i0++){ if (!black[i0] || comp[i0] || labels[i0] < first) continue; nc++; let sp=0; st[sp++]=i0; comp[i0]=nc;
+    while (sp){ const p=st[--sp], x=p%W; for (const q of [x>0?p-1:-1, x<W-1?p+1:-1, p-W, p+W]) if (q>=0&&q<N&&black[q]&&!comp[q]&&labels[q]>=first){ comp[q]=nc; st[sp++]=q; } } }
+  // a smooth random bend: random offsets on a coarse grid, joined up with cubic B-splines (no kinks)
+  const gw=Math.ceil(W/g)+4, gh=Math.ceil(H/g)+4, nx=new Float32Array(gw*gh), ny=new Float32Array(gw*gh);
+  for (let i=0;i<gw*gh;i++){ nx[i]=(rand()*2-1)*amp; ny[i]=(rand()*2-1)*amp; }
+  const bs = t => [(1-t)**3/6, (3*t**3-6*t**2+4)/6, (-3*t**3+3*t**2+3*t+1)/6, t**3/6];
+  const old = labels.slice();
+  // fade the bend out toward the drawing's outlines, so cuts still meet them cleanly
+  const wm = new Uint8Array(N); for (let i=0;i<N;i++) wm[i] = black[i] ? 0 : 1;
+  const dW = edt2(wm, W, H), fade = 0.6*amp;
+  for (let y=0;y<H;y++){ const fy=y/g+1, iy=Math.floor(fy), wyv=bs(fy-iy);
+    for (let x=0;x<W;x++){ const i=y*W+x; if (!comp[i]) continue;
+      const fx=x/g+1, ix=Math.floor(fx), wxv=bs(fx-ix); let dx=0, dy=0;
+      for (let m=0;m<4;m++){ const row=(iy-1+m)*gw; for (let k=0;k<4;k++){ const w=wyv[m]*wxv[k], q=row+ix-1+k; dx+=nx[q]*w; dy+=ny[q]*w; } }
+      const f = Math.min(1, Math.sqrt(dW[i])/fade), sx=Math.round(x+dx*f), sy=Math.round(y+dy*f); if (sx<0||sy<0||sx>=W||sy>=H) continue;
+      const j=sy*W+sx; if (comp[j]===comp[i] && old[j] >= first) labels[i]=old[j]; } }
+  smoothCutLines(first, comp, Math.max(3, Math.round(0.7*DPI/25.4)));
+  splitDisconnected(); computeStats();
+  crumbKeep = new Set(); try { mergeCrumbs(l => l >= first); } finally { crumbKeep = null; }
+}
+/* Round off the cut lines: every black pixel near a cut takes the label most common in a small disc
+   around it (within its own black shape). Stair-steps and little kinks disappear and the curves read
+   as smooth lines; the drawing's own outlines are untouched. */
+function smoothCutLines(first, comp, r){
+  const {W,H,labels} = S, N=W*H, r2=r*r, offs=[];
+  for (let dy=-r;dy<=r;dy++) for (let dx=-r;dx<=r;dx++) if (dx*dx+dy*dy<=r2) offs.push([dx,dy]);
+  for (let pass=0; pass<3; pass++){
+    // pixels within r of a cut
+    const edge = new Uint8Array(N);
+    for (let i=0;i<N;i++){ const l=labels[i]; if (!comp[i] || l<first) continue; const x=i%W;
+      if ((x<W-1 && comp[i+1] && labels[i+1]!==l) || (i+W<N && comp[i+W] && labels[i+W]!==l)) edge[i]=1; }
+    const near = dilate(edge, W, H, r), cur = labels.slice(); let changed=0;
+    const cnt = new Map();
+    for (let i=0;i<N;i++){ if (!near[i] || !comp[i]) continue; const x=i%W, y=(i-x)/W, ci=comp[i];
+      cnt.clear(); let best=cur[i], bn=0;
+      for (const [dx,dy] of offs){ const X=x+dx, Y=y+dy; if (X<0||Y<0||X>=W||Y>=H) continue; const j=Y*W+X; if (comp[j]!==ci) continue;
+        const l=cur[j], v=(cnt.get(l)||0)+1; cnt.set(l,v); if (v>bn){ bn=v; best=l; } }
+      if (best!==cur[i] && best>=first){ labels[i]=best; changed++; } }
+    if (!changed) break;
+  }
+}
+const mulberry = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/* give every separate piece of these labels (inside box) its own label */
+function partsOf(ls, box){
+  const {W,labels} = S, [bx0,by0,bx1,by1] = box, set = new Set(ls), out = [], seen = new Set(), st = [];
+  for (let y=by0;y<=by1;y++) for (let x=bx0;x<=bx1;x++){ const i0=y*W+x, l=labels[i0]; if (!set.has(l) || seen.has(i0)) continue;
+    const nl = out.some(q => q===l) ? S.next++ : l; out.push(nl); st.push(i0); seen.add(i0);
+    while (st.length){ const i=st.pop(), px=i%W, py=(i-px)/W; labels[i]=nl;
+      for (const [X,Y] of [[px-1,py],[px+1,py],[px,py-1],[px,py+1]]){ if (X<bx0||Y<by0||X>bx1||Y>by1) continue; const j=Y*W+X; if (!seen.has(j) && labels[j]===l){ seen.add(j); st.push(j); } } } }
+  return out;
+}
+/* kmeansSplit reads the cell's box from S.stats: a stand-in holding just this cell's box */
+function statsBox(l, box){ const mk=v=>{ const a=new Int32Array(l+1); a[l]=v; return a; }; return {x0:mk(box[0]), y0:mk(box[1]), x1:mk(box[2]), y1:mk(box[3])}; }
+/* area, solidity (area / convex hull area) and the biggest white island inside a cell */
+function shapeInfo(l, box, mm){
+  const {W,labels} = S, [bx0,by0,bx1,by1] = box, bw=bx1-bx0+3, bh=by1-by0+3, n=bw*bh;
+  let area=0; const L=[], R=[];
+  for (let y=by0;y<=by1;y++){ let lo=-1, hi=-1; for (let x=bx0;x<=bx1;x++) if (labels[y*W+x]===l){ area++; if (lo<0) lo=x; hi=x; } if (lo>=0){ L.push([lo,y]); R.push([hi+1,y]); } }
+  if (!area) return {area:0};
+  // convex hull of the row ends (monotone chain)
+  const pts = [...L, ...R.map(([x,y])=>[x,y+1]), ...L.map(([x,y])=>[x,y+1]), ...R].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]), lower=[], upper=[];
+  for (const p of pts){ while (lower.length>=2 && cr(lower[lower.length-2],lower[lower.length-1],p)<=0) lower.pop(); lower.push(p); }
+  for (let i=pts.length-1;i>=0;i--){ const p=pts[i]; while (upper.length>=2 && cr(upper[upper.length-2],upper[upper.length-1],p)<=0) upper.pop(); upper.push(p); }
+  const hull=[...lower.slice(0,-1), ...upper.slice(0,-1)]; let ha=0;
+  for (let i=0;i<hull.length;i++){ const a=hull[i], b=hull[(i+1)%hull.length]; ha += a[0]*b[1]-b[0]*a[1]; }
+  ha = Math.abs(ha)/2 || area;
+  // white islands: background inside the box that can't reach the box's edge
+  const out = new Uint8Array(n), st=new Int32Array(n); let sp=0;
+  const inL = (x,y) => { const X=x+bx0-1, Y=y+by0-1; return X>=bx0 && X<=bx1 && Y>=by0 && Y<=by1 && labels[Y*W+X]===l; };
+  for (let x=0;x<bw;x++) for (const y of [0,bh-1]){ const k=y*bw+x; if (!out[k]){ out[k]=1; st[sp++]=k; } }
+  for (let y=0;y<bh;y++) for (const x of [0,bw-1]){ const k=y*bw+x; if (!out[k]){ out[k]=1; st[sp++]=k; } }
+  while (sp){ const k=st[--sp], x=k%bw, y=(k-x)/bw;
+    for (const [X,Y] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){ if (X<0||Y<0||X>=bw||Y>=bh) continue; const j=Y*bw+X; if (!out[j] && !inL(X,Y)){ out[j]=1; st[sp++]=j; } } }
+  let hole=null; const minHole = 2*mm*mm;
+  const seen = new Uint8Array(n);
+  for (let k0=0;k0<n;k0++){ const x0=k0%bw, y0=(k0-x0)/bw; if (out[k0] || seen[k0] || inL(x0,y0)) continue;
+    const px=[]; sp=0; st[sp++]=k0; seen[k0]=1;
+    while (sp){ const k=st[--sp], x=k%bw, y=(k-x)/bw; px.push([x+bx0-1, y+by0-1]);
+      for (const [X,Y] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){ if (X<0||Y<0||X>=bw||Y>=bh) continue; const j=Y*bw+X; if (!seen[j] && !out[j] && !inL(X,Y)){ seen[j]=1; st[sp++]=j; } } }
+    if (px.length >= minHole && (!hole || px.length > hole.length)) hole = px; }
+  return {area, solidity: area/ha, hole};
+}
+/* split a ring-shaped cell with two short straight cuts from the white island to the outside, on
+   roughly opposite sides of the island */
+function openHole(l, box, hole, mm){
+  const {W,H,labels} = S;
+  const inHole = new Set(hole.map(([x,y]) => y*W+x));
+  let cx=0, cy=0; for (const [x,y] of hole){ cx+=x; cy+=y; } cx/=hole.length; cy/=hole.length;
+  // rays from the island's edge outward; keep ones that leave the cell somewhere other than the island
+  const edge = hole.filter(([x,y]) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => { const X=x+dx, Y=y+dy; return X>=0&&Y>=0&&X<W&&Y<H&&labels[Y*W+X]===l; }));
+  const cands = [], step = Math.max(1, Math.floor(edge.length/160)), maxLen = 40*mm;
+  for (let e=0;e<edge.length;e+=step){ const [hx,hy]=edge[e];
+    for (let ai=0; ai<24; ai++){ const th=ai*Math.PI/12, dx=Math.cos(th), dy=Math.sin(th);
+      let t=0.5, ok=false, inside=false, len=0, ex=0, ey=0;
+      for (; t<maxLen; t+=0.5){ const X=Math.floor(hx+0.5+dx*t), Y=Math.floor(hy+0.5+dy*t); if (X<0||Y<0||X>=W||Y>=H) break;
+        const i=Y*W+X; if (labels[i]===l){ inside=true; continue; }
+        if (!inside){ if (inHole.has(i)) continue; else break; }
+        ok = !inHole.has(i); len=t; ex=X; ey=Y; break; }
+      if (ok && len > 0) cands.push({len, hx, hy, ex, ey, ang: Math.atan2(hy-cy, hx-cx)}); } }
+  if (!cands.length) return null;
+  cands.sort((a,b)=>a.len-b.len);
+  const c1 = cands[0], c2 = cands.find(c => Math.abs(Math.atan2(Math.sin(c.ang-c1.ang), Math.cos(c.ang-c1.ang))) > 1.9);
+  if (!c2) return null;
+  const [bx0,by0,bx1,by1] = box, cut = new Set();
+  for (const c of [c1,c2]){ const n=Math.ceil(c.len*4)+4;
+    for (let k=0;k<=n;k++){ const t=k/n, x=Math.floor(c.hx+0.5+(c.ex-c.hx)*t), y=Math.floor(c.hy+0.5+(c.ey-c.hy)*t); if (labels[y*W+x]===l) cut.add(y*W+x); } }
+  // pieces either side of the two cuts
+  const bw=bx1-bx0+1, bh=by1-by0+1, comp=new Int32Array(bw*bh), st=new Int32Array(bw*bh), sz=[0];
+  for (let k0=0;k0<bw*bh;k0++){ const i0=(((k0/bw)|0)+by0)*W+(k0%bw)+bx0; if (comp[k0] || labels[i0]!==l || cut.has(i0)) continue;
+    const id=sz.length; let sp=0, cnt=0; st[sp++]=k0; comp[k0]=id;
+    while (sp){ const k=st[--sp], x=k%bw, y=(k-x)/bw; cnt++;
+      for (const [X,Y] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){ if (X<0||Y<0||X>=bw||Y>=bh) continue; const j=Y*bw+X, i=(Y+by0)*W+X+bx0; if (!comp[j] && labels[i]===l && !cut.has(i)){ comp[j]=id; st[sp++]=j; } } }
+    sz.push(cnt); }
+  if (sz.length < 3) return null;
+  const order = sz.map((v,i)=>[v,i]).slice(1).sort((a,b)=>b[0]-a[0]), keep = order[1][1], nl = S.next++;
+  for (let k=0;k<bw*bh;k++) if (comp[k]===keep) labels[(((k/bw)|0)+by0)*W+(k%bw)+bx0] = nl;
+  // the cut lines and any scraps join whichever neighbour piece they touch
+  for (let pass=0; pass<3; pass++) for (const i of cut){ if (labels[i]!==l) continue; const x=i%W;
+    for (const j of [i-1,i+1,i-W,i+W]) if (j>=0 && j<W*H && labels[j]===nl && Math.abs((j%W)-x)<=1){ labels[i]=nl; break; } }
+  return [l, nl];
+}
 function cleanupNear(box){
   splitDisconnected();
   computeStats(); const st=S.stats;
@@ -784,23 +1146,53 @@ function cleanupNear(box){
 }
 
 /* ---------------- undo ---------------- */
+/* Undo snapshots are stored run-length packed: the layers are long runs of the same value, so a
+   snapshot takes a megabyte or two instead of ~15, and many more of them fit in a phone's memory. */
+const UNDO_MAX = 50;
+function pk(a){
+  if (!a) return null; const n=a.length; let r=1; for (let i=1;i<n;i++) if (a[i]!==a[i-1]) r++;
+  const vals=new a.constructor(r), lens=new Uint32Array(r); let j=0, start=0;
+  for (let i=1;i<=n;i++) if (i===n || a[i]!==a[i-1]){ vals[j]=a[i-1]; lens[j]=i-start; j++; start=i; }
+  return {C:a.constructor, n, vals, lens};
+}
+function up(p){
+  if (!p) return null; if (!p.lens) return p;          // (an unpacked array, from before)
+  const out=new p.C(p.n); let o=0; for (let i=0;i<p.vals.length;i++){ const L=p.lens[i]; if (p.vals[i]) out.fill(p.vals[i], o, o+L); o+=L; } return out;
+}
+function captureState(){
+  return {labels:pk(S.labels), areaOf:pk(S.areaOf), areas:JSON.parse(JSON.stringify(S.areas)), next:S.next,
+    marks:{...S.marks}, black:pk(S.black), base:pk(S.base), touch:pk(S.touch), params:{...S.params}, hasCells:S.hasCells, cellsStale:S.cellsStale};
+}
+function restoreState(u){
+  S.labels=up(u.labels); S.areaOf=up(u.areaOf); S.areas=u.areas; S.next=u.next;
+  S.marks=u.marks||{}; markSel=0; $("#markBar").style.display="none";
+  S.black=up(u.black); S.base=up(u.base); S.touch=up(u.touch); S.params=u.params; S.hasCells=u.hasCells; S.cellsStale=u.cellsStale;
+  showParams(S.params); updateStale(); markDirty();
+  S.sel = new Set(); computeStats(); renderAreas(); render(); updateSel(); updateUndo();
+}
 function snapshot(){
+  if (!splitting && typeof endSplitBar==="function") endSplitBar();
   markDirty(); if (typeof lastLine!=="undefined" && lastLine && !snapshot.keepLine) endLastLine();
-  S.undo.push({labels:S.labels.slice(), areaOf:S.areaOf.slice(), areas:JSON.parse(JSON.stringify(S.areas)), next:S.next,
-    marks:{...S.marks}, black:S.black.slice(), base:S.base ? S.base.slice() : null, touch:S.touch.slice(), params:{...S.params}, hasCells:S.hasCells, cellsStale:S.cellsStale});
-  if (S.undo.length > 8) S.undo.shift();
+  S.undo.push(captureState()); S.edited = true;
+  if (S.undo.length > UNDO_MAX) S.undo.shift();
+  S.redo = [];                       // a new change clears what could be redone
   updateUndo();
 }
 function undo(){
   if (typeof endGaps==="function") endGaps();
+  if (typeof endSplitBar==="function") endSplitBar();
   const u = S.undo.pop(); if (!u) return; endLastLine();
-  S.labels=u.labels; S.areaOf=u.areaOf; S.areas=u.areas; S.next=u.next;
-  S.marks=u.marks||{}; markSel=0; $("#markBar").style.display="none";
-  S.black=u.black; S.base=u.base; S.touch=u.touch; S.params=u.params; S.hasCells=u.hasCells; S.cellsStale=u.cellsStale;
-  showParams(S.params); updateStale(); markDirty();
-  S.sel = new Set(); computeStats(); renderAreas(); render(); updateSel(); updateUndo();
+  (S.redo ||= []).push(captureState()); if (S.redo.length > UNDO_MAX) S.redo.shift();
+  restoreState(u); if (hardOn) scheduleHard();
 }
-function updateUndo(){ setTimeout(syncTB,0); const on = !!(S && S.undo.length>0); for (const id of ["undo1","undo2","undo3","undoFab"]) $("#"+id).disabled=!on; $("#undoFab").style.display = S ? "block" : "none"; }
+function redo(){
+  if (typeof endGaps==="function") endGaps();
+  const r = S && S.redo && S.redo.pop(); if (!r) return; endLastLine();
+  S.undo.push(captureState()); if (S.undo.length > UNDO_MAX) S.undo.shift();
+  restoreState(r); if (hardOn) scheduleHard();
+}
+function updateUndo(){ setTimeout(syncTB,0); const on = !!(S && S.undo.length>0); for (const id of ["undo1","undo2","undo3","undoFab"]) $("#"+id).disabled=!on;
+  $("#redoFab").disabled = !(S && S.redo && S.redo.length); $("#histFab").style.display = S ? "flex" : "none"; }
 
 /* ---------------- new picture, page size, cells ---------------- */
 function enableTabs(){ $$("#tabs button").forEach(b => b.disabled = false); $("#empty").style.display="none"; }
@@ -823,39 +1215,299 @@ function resampleNearest(src, W0, H0, W1, H1){
   for (let y=0;y<H1;y++){ const sy=Math.min(H0-1, Math.floor(y*H0/H1)); for (let x=0;x<W1;x++) out[y*W1+x] = src[sy*W0 + Math.min(W0-1, Math.floor(x*W0/W1))]; }
   return out;
 }
-async function applyPageSize(){
+/* ---- Crop & enlarge ----
+   The crop is kept as a rectangle of the source drawing; the page is rebuilt from just that part, so
+   it fills the printable area and everything comes out bigger. Touch-ups and areas move with it. */
+let cropUI = null, cropDrag = null;
+/* Enlarging touch-ups: copying them pixel for pixel would blow each old pixel up into a visible
+   block. Instead the old black/white is sampled smoothly, blurred a touch and re-thresholded, so the
+   touched-up edges come out as smooth as the rest. */
+function smoothTouch(touch, oldBlack, oc, W0, H0, nc, W1, H1, k){
+  const f = new Float32Array(W1*H1);
+  for (let y=0;y<H1;y++){ const sy = (nc.y + (y+0.5)*nc.h/H1 - oc.y)/oc.h*H0 - 0.5, y0=Math.floor(sy), ty=sy-y0;
+    for (let x=0;x<W1;x++){ const sx = (nc.x + (x+0.5)*nc.w/W1 - oc.x)/oc.w*W0 - 0.5, x0=Math.floor(sx), tx=sx-x0;
+      const g = (X,Y) => oldBlack[Math.min(H0-1,Math.max(0,Y))*W0 + Math.min(W0-1,Math.max(0,X))];
+      f[y*W1+x] = (g(x0,y0)*(1-tx)+g(x0+1,y0)*tx)*(1-ty) + (g(x0,y0+1)*(1-tx)+g(x0+1,y0+1)*tx)*ty; } }
+  const b = boxBlur(f, W1, H1, Math.max(1, Math.round(k*0.55))), out = new Uint8Array(W1*H1);
+  const near = dilate(touch.map(v => v ? 1 : 0), W1, H1, Math.max(1, k*0.6));
+  for (let i=0;i<W1*H1;i++) if (near[i]) out[i] = b[i] >= 0.5 ? 1 : 2;
+  return out;
+}
+function mapLayer(old, oc, W0, H0, nc, W1, H1, Ctor = Uint8Array){
+  const out = new Ctor(W1*H1);
+  for (let y=0;y<H1;y++){ const sy = nc.y + (y+0.5)*nc.h/H1, oy = Math.floor((sy-oc.y)/oc.h*H0); if (oy<0||oy>=H0) continue;
+    for (let x=0;x<W1;x++){ const sx = nc.x + (x+0.5)*nc.w/W1, ox = Math.floor((sx-oc.x)/oc.w*W0); if (ox<0||ox>=W0) continue; out[y*W1+x] = old[oy*W0+ox]; } }
+  return out;
+}
+async function setCrop(nc){
+  srcCrop = nc; await applyPageSize(); return true;
+}
+/* The crop box keeps the shape of the page's printable area, so the cropped picture fills the page
+   exactly. ⟲ turns it between upright and sideways. */
+let cropAR = 1;
+function pageAR(sideways){
+  const [a,b] = PAPERS[$("#paper").value] || PAPERS.executive, m = Math.max(0.2, +$("#margin").value || 0.5);
+  const L = Math.max(a,b) - 2*m, Sh = Math.min(a,b) - 2*m;
+  return sideways ? L/Sh : Sh/L;
+}
+function fitCropBox(cx0, cy0){
+  // the biggest box of the locked shape that fits, at 85%, centred on (cx0, cy0) where possible
+  let w = S.W*0.85, h = w/cropAR; if (h > S.H*0.85){ h = S.H*0.85; w = h*cropAR; }
+  const x = Math.max(0, Math.min(S.W-w, cx0 - w/2)), y = Math.max(0, Math.min(S.H-h, cy0 - h/2));
+  cropUI = {x, y, w, h};
+}
+function startCrop(){
+  if (!S) return; closeSheet(); if (mode!=="drawing") goMode("drawing");
+  cropAR = pageAR(S.W >= S.H);
+  fitCropBox(S.W/2, S.H/2);
+  $("#cropBox").style.display="block"; $("#cropBar").style.display="flex"; placeCrop();
+}
+function endCrop(){ cropUI=null; cropDrag=null; $("#cropBox").style.display="none"; $("#cropBar").style.display="none"; }
+function placeCrop(){
+  const b=$("#cropBox"), c=cropUI; if (!c) return;
+  Object.assign(b.style, {left:(view.tx+c.x*view.z)+"px", top:(view.ty+c.y*view.z)+"px", width:(c.w*view.z)+"px", height:(c.h*view.z)+"px"});
+  const g = pageGeometry(), ar = c.w/c.h, bwI = g.pw - 2*Math.max(0.2, +$("#margin").value||0.5), bhI = g.ph - 2*Math.max(0.2, +$("#margin").value||0.5);
+  // how much bigger it'll print: the crop fills the page (the page turns to suit its shape)
+  const L = Math.max(bwI,bhI), Sm = Math.min(bwI,bhI), pw = ar>=1 ? L : Sm, ph = ar>=1 ? Sm : L;
+  const newW = Math.min(pw, ph*ar), scale = newW / (c.w/DPI);
+  $("#cropInfo").textContent = scale > 1.02 ? `Prints ${scale.toFixed(1)}× bigger` : "Drag the corners";
+}
+$("#cropBox").addEventListener("pointerdown", e => {
+  e.stopPropagation(); $("#cropBox").setPointerCapture(e.pointerId);
+  cropDrag = {h: e.target.dataset.h || "move", sx:e.clientX, sy:e.clientY, c:{...cropUI}};
+});
+$("#cropBox").addEventListener("pointermove", e => {
+  if (!cropDrag) return; const d=cropDrag, dx=(e.clientX-d.sx)/view.z, dy=(e.clientY-d.sy)/view.z, c={...d.c}, min=Math.min(S.W,S.H)*0.12;
+  if (d.h==="move"){ c.x=Math.max(0,Math.min(S.W-c.w, c.x+dx)); c.y=Math.max(0,Math.min(S.H-c.h, c.y+dy)); }
+  else {
+    // the opposite corner stays put; the box grows or shrinks keeping its shape
+    const L = d.h.includes("l"), T = d.h.includes("t");
+    const ax = L ? c.x + c.w : c.x, ay = T ? c.y + c.h : c.y;           // fixed corner
+    let w = c.w + (L ? -dx : dx), h = c.h + (T ? -dy : dy);
+    w = Math.max(w, h*cropAR);                                         // follow whichever way the finger moved more
+    const maxW = Math.min(L ? ax : S.W - ax, (T ? ay : S.H - ay)*cropAR);
+    w = Math.max(min*cropAR, Math.min(maxW, w)); h = w/cropAR;
+    c.w = w; c.h = h; c.x = L ? ax - w : ax; c.y = T ? ay - h : ay;
+  }
+  cropUI = c; placeCrop();
+});
+$("#cropBox").addEventListener("pointerup", () => { cropDrag=null; });
+$("#cropBar").addEventListener("click", async e => {
+  const b=e.target.closest("button"); if (!b) return;
+  if (b.dataset.c==="cancel"){ endCrop(); return; }
+  if (b.dataset.c==="turn"){ const c=cropUI; cropAR = 1/cropAR; fitCropBox(c.x+c.w/2, c.y+c.h/2); placeCrop(); return; }
+  const c=cropUI, oc=usedCrop(), fx=oc.w/S.W, fy=oc.h/S.H;
+  const nc = {x: oc.x + c.x*fx, y: oc.y + c.y*fy, w: c.w*fx, h: c.h*fy};
+  endCrop(); if (await setCrop(nc)) toast("Cropped. Undo isn't available for this, but “Reset crop” under More brings the rest back.", 4000);
+});
+$("#cropStart").onclick = () => startCrop();
+/* Keep top / middle / bottom (or left / middle / right): slide the page-shaped window to one end of
+   the drawing, full size. Shown only when the drawing is trimmed in that direction. */
+function updateKeepRow(){
+  const row = $("#keepRow"); if (!row) return;
+  if (!S || !srcImg){ row.style.display="none"; return; }
+  const SW=srcImg.naturalWidth, SH=srcImg.naturalHeight, full = autoCrop(SW, SH), c = usedCrop();
+  const vert = full.h < SH - 2, horiz = full.w < SW - 2;
+  if (!vert && !horiz){ row.style.display="none"; return; }
+  const big = Math.abs(c.w - full.w) < 2 && Math.abs(c.h - full.h) < 2;      // not zoomed in with Crop
+  const names = vert ? ["Top","Middle","Bottom"] : ["Left","Middle","Right"];
+  const pos = vert ? (SH - c.h > 0 ? c.y/(SH - c.h) : 0.5) : (SW - c.w > 0 ? c.x/(SW - c.w) : 0.5);
+  $("#keepSeg").innerHTML = names.map((n,i) => `<button data-k="${i/2}" class="${big && Math.abs(pos - i/2) < 0.08 ? "on" : ""}">${n}</button>`).join("");
+  row.dataset.dir = vert ? "v" : "h"; row.style.display = "block";
+}
+$("#keepSeg").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !S) return;
+  const SW=srcImg.naturalWidth, SH=srcImg.naturalHeight, k=+b.dataset.k, v = $("#keepRow").dataset.dir==="v";
+  // the Top button keeps the top, i.e. the window sits at the top (trim comes off the bottom)
+  await setCrop(autoCrop(SW, SH, v ? 0.5 : k, v ? k : 0.5)); S.paperChosen = S.paperChosen; updateKeepRow();
+  track("keep", b.textContent);
+});
+$("#cropReset").onclick = async () => { if (!S || !srcCrop){ toast("Not cropped"); return; } if (await setCrop(null)) toast("Crop reset: as much of the drawing as fits the page"); };
+/* Changing the paper rescales the picture. Your cells, splits, merges and moved marks come along:
+   the cell map is scaled with the drawing, and any edge pixels that don't line up exactly are given
+   to the neighbouring cell. */
+async function applyPageSize(quiet){
   if (!S){ return; }
-  if (S.hasCells && !(await ask("Change the page size? The cells will be made again, so splits and merges are replaced. Your drawing adjustments and areas stay.", "Change"))) return;
   await work("Resizing…", async () => {
-    const geo = pageGeometry(), {W,H,gray,srcPx} = buildGray(geo);
-    S.touch = resampleNearest(S.touch, S.W, S.H, W, H); S.areaOf = resampleNearest(S.areaOf, S.W, S.H, W, H);
-    Object.assign(S, {W, H, gray, srcPx, geo, labels:new Int32Array(W*H), next:1, undo:[], sel:new Set(), hasCells:false, cellsStale:false, marks:{}});
-    computeBase(); computeStats(); setupCanvas(); fit(); setMode("drawing"); updateUndo(); markDirty();
+    const W0=S.W, H0=S.H, oc = usedCrop(), geo = pageGeometry(), {W,H,gray,srcPx} = buildGray(geo), nc = geo.crop;
+    const scaleUp = (W/nc.w) / (W0/oc.w), oldBlack = S.black;
+    S.touch = mapLayer(S.touch, oc, W0, H0, nc, W, H); S.areaOf = mapLayer(S.areaOf, oc, W0, H0, nc, W, H);
+    if (scaleUp > 1.25) S.touch = smoothTouch(S.touch, oldBlack, oc, W0, H0, nc, W, H, scaleUp);
+    const oldLabels = S.labels, oldMarks = S.marks || {}, had = S.hasCells;
+    Object.assign(S, {W, H, gray, srcPx, geo, labels:new Int32Array(W*H), undo:[], redo:[], sel:new Set(), marks:{}});
+    computeBase();
+    if (had){
+      const B = S.black, L = S.labels = mapLayer(oldLabels, oc, W0, H0, nc, W, H, Int32Array);
+      for (let i=0;i<W*H;i++) if (!B[i]) L[i] = 0;
+      // black pixels that landed outside every cell join the cell next to them
+      let q = []; for (let i=0;i<W*H;i++) if (B[i] && !L[i]){ const x=i%W; for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && L[j]){ q.push(i); break; } }
+      while (q.length){ const nq=[]; for (const i of q){ if (L[i]) continue; const x=i%W;
+          for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && L[j]){ L[i]=L[j]; break; }
+          for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && B[j] && !L[j]) nq.push(j); }
+        q = nq; }
+      // specks that now stand alone become their own little cells
+      for (let i0=0;i0<W*H;i0++){ if (!B[i0] || L[i0]) continue; const nl=S.next++, st=[i0]; L[i0]=nl;
+        while (st.length){ const i=st.pop(), x=i%W; for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && B[j] && !L[j]){ L[j]=nl; st.push(j); } } }
+      splitDisconnected(); computeStats();
+      // moved marks go to the same spot, scaled (dropped if it no longer sits in its cell)
+      for (const [l, p] of Object.entries(oldMarks)){ if (p < 0){ S.marks[l] = -1; continue; }
+        const sx = oc.x + (p%W0 + 0.5)*oc.w/W0, sy = oc.y + (Math.floor(p/W0) + 0.5)*oc.h/H0;
+        const x = Math.floor((sx - nc.x)/nc.w*W), y = Math.floor((sy - nc.y)/nc.h*H), i = y*W + x;
+        if (x>=0 && y>=0 && x<W && y<H && L[i]===+l) S.marks[l] = i; }
+    } else { S.next = 1; computeStats(); }
+    setupCanvas(); fit(); if (!quiet) setMode(mode==="setup" ? "drawing" : mode); updateUndo(); markDirty();
   });
 }
 /* cut every area's black parts into cells */
+/* Even out the cut lines: every black pixel near a cut goes to whichever cell owns most of the black
+   around it (same area only). Thin strips of one cell squeezed along an edge by its neighbour get
+   absorbed, and jagged cuts straighten. Only cell ownership changes; the drawing itself doesn't. */
+function evenCuts(rMm){
+  const {W,H,black,areaOf} = S, labels = S.labels, N=W*H, r=Math.max(2, Math.round(rMm/25.4*DPI));
+  const cut = new Uint8Array(N);
+  for (let i=0;i<N;i++){ const l=labels[i]; if (!l) continue; const x=i%W;
+    if (x<W-1){ const b=labels[i+1]; if (b && b!==l){ cut[i]=1; cut[i+1]=1; } }
+    if (i<N-W){ const b=labels[i+W]; if (b && b!==l){ cut[i]=1; cut[i+W]=1; } } }
+  const d = edt2(cut, W, H), r2 = r*r, offs = [];
+  for (let dy=-r; dy<=r; dy++) for (let dx=-r; dx<=r; dx++) if (dx*dx+dy*dy <= r2) offs.push([dx,dy]);
+  const out = labels.slice(), ids = new Int32Array(16), cnt = new Int32Array(16);
+  for (let i=0;i<N;i++){
+    const l = labels[i]; if (!l || d[i] > r2) continue;
+    const x=i%W, y=(i-x)/W, a=areaOf[i]; let n=0;
+    for (const [dx,dy] of offs){ const xx=x+dx, yy=y+dy; if (xx<0||yy<0||xx>=W||yy>=H) continue;
+      const j=yy*W+xx, v=labels[j]; if (!v || areaOf[j]!==a) continue;
+      let k=0; while (k<n && ids[k]!==v) k++; if (k===n){ if (n===16) continue; ids[n]=v; cnt[n]=0; n++; } cnt[k]++; }
+    let best=l, bc=-1; for (let k=0;k<n;k++){ if (cnt[k]>bc || (cnt[k]===bc && ids[k]===l)){ bc=cnt[k]; best=ids[k]; } }
+    out[i] = best;
+  }
+  S.labels = out;
+}
 function makeCellsNow(){
   S.labels = new Int32Array(S.W*S.H); S.next = 1; S.sel = new Set(); S.marks = {}; markSel = 0;
   S.areas[0].template = $("#defTpl").value; S.areas[0].cell = +$("#defCell").value;
   for (const a of S.areas) genArea(a.id);
-  splitDisconnected(); computeStats(); unifyAreas();
+  evenCuts(0.7); splitDisconnected();
+  if (S.areas.every(a => a.template==="simple" || a.template==="curvy")) crumbKeep = new Set();
+  try { mergeCrumbs(() => true); } finally { crumbKeep = null; }
+  unifyAreas();
   S.hasCells = true; S.cellsStale = false; updateStale();
 }
 async function ensureCells(){
   if (!S) return false;
   if (S.hasCells && !S.cellsStale) return true;
-  if (S.hasCells && S.cellsStale && !(await ask("The drawing changed, so the cells need to be made again. Your splits and merges will be replaced, but your areas stay.", "Make cells"))) return false;
   snapshot();
+  if (S.hasCells && S.cellsStale){
+    let n = 0;
+    await work("Updating cells…", async () => { n = syncCells(); renderAreas(); });
+    if (n) toast("Cells updated where the drawing changed");
+    return true;
+  }
   await work("Cutting cells…", async () => { makeCellsNow(); renderAreas(); });
   return true;
 }
+/* Bring existing cells in line with an edited drawing, touching only what changed.
+   Returns how many pixels changed. */
+function syncCells(){
+  const {W,H,black} = S, N=W*H, labels = S.labels; let box=[W,H,-1,-1], changed=0;
+  const grow = (i) => { const x=i%W, y=(i-x)/W; if(x<box[0])box[0]=x; if(x>box[2])box[2]=x; if(y<box[1])box[1]=y; if(y>box[3])box[3]=y; changed++; };
+  // 1) black that was erased leaves its cell
+  for (let i=0;i<N;i++) if (labels[i] && !black[i]){ labels[i]=0; grow(i); }
+  // 2) black that was added joins the cell it touches (grown outward from existing cells)
+  let front = [];
+  for (let i=0;i<N;i++){ if (!black[i] || labels[i]) continue; grow(i); const x=i%W;
+    for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<N && labels[j]){ front.push(i); break; } }
+  while (front.length){
+    const next = [], claim = new Map();
+    for (const i of front){ if (labels[i]) continue; const x=i%W;
+      for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<N && labels[j]){ claim.set(i, labels[j]); break; } }
+    for (const [i,l] of claim){ labels[i]=l; S.areaOf[i] = S.areaOf[i]; }
+    for (const [i] of claim){ const x=i%W;
+      for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<N && black[j] && !labels[j]) next.push(j); }
+    front = next;
+  }
+  if (!changed){ S.cellsStale = false; updateStale(); return 0; }
+  // 3) brand-new separate black shapes get cells of their own
+  const first = S.next, stack = [];
+  for (let i=0;i<N;i++){ if (!black[i] || labels[i]) continue; const nl = S.next++; labels[i]=nl; stack.push(i);
+    while (stack.length){ const p=stack.pop(), x=p%W;
+      for (const j of [x>0?p-1:-1, x<W-1?p+1:-1, p-W, p+W]) if (j>=0 && j<N && black[j] && !labels[j]){ labels[j]=nl; stack.push(j); } } }
+  // 4) tidy up: pieces cut apart become separate cells, new shapes are split to size, crumbs near the change merge
+  splitDisconnected();
+  if (S.next > first) splitSprawl(l => l >= first);
+  const pad = 40; box = [Math.max(0,box[0]-pad), Math.max(0,box[1]-pad), Math.min(W-1,box[2]+pad), Math.min(H-1,box[3]+pad)];
+  computeStats(); const st = S.stats;
+  mergeCrumbs(l => l >= first || (st.x1[l]>=box[0] && st.x0[l]<=box[2] && st.y1[l]>=box[1] && st.y0[l]<=box[3]));
+  unifyAreas();
+  S.cellsStale = false; updateStale(); S.sel = new Set();
+  return changed;
+}
 function updateStale(){ $("#staleNote").style.display = S && S.hasCells && S.cellsStale ? "block" : "none"; }
-function drawingChanged(){ if (S.hasCells) S.cellsStale = true; updateStale(); markDirty(); }
+function drawingChanged(){ if (S.hasCells) S.cellsStale = true; updateStale(); markDirty(); if (hardOn) scheduleHard(); }
+/* ---- Hard spots: parts too thin to colour comfortably with a fine-tip marker ----
+   black bits narrower than HARD_BLACK_MM (hard to fill neatly) and white gaps narrower than
+   HARD_WHITE_MM (hard to colour around without going over). Rounded-off corners don't count. */
+const HARD_BLACK_MM = 0.9, HARD_WHITE_MM = 0.7;
+let hard = null, hardOn = false, hardCount = 0, hardTimer = 0, hardImg = null;
+const HARD_LEN_MM = 3.5;
+function thinParts(M, W, H, r){
+  const op = opening(M, W, H, r), d = edt2(op, W, H), out = new Uint8Array(W*H), lim = (r*0.9)**2;
+  for (let i=0;i<out.length;i++) out[i] = M[i] && !op[i] && d[i] > lim ? 1 : 0;
+  // A pointed tip is thin only for its last millimetre or two, and you just stop there. What's
+  // really fiddly is a thin bit that runs on (a hairline, a narrow strip, a grid) or a speck on its own.
+  const seen = new Uint8Array(W*H), st = new Int32Array(W*H), comp = [], minLen = HARD_LEN_MM/25.4*DPI;
+  for (let i0=0;i0<out.length;i0++){ if (!out[i0]||seen[i0]) continue;
+    let sp=0; st[sp++]=i0; seen[i0]=1; comp.length=0; let x0=1e9,y0=1e9,x1=-1,y1=-1, touches=false;
+    while (sp){ const i=st[--sp], x=i%W, y=(i-x)/W; comp.push(i);
+      if (x<x0)x0=x; if (x>x1)x1=x; if (y<y0)y0=y; if (y>y1)y1=y;
+      for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, y>0?i-W:-1, y<H-1?i+W:-1]){ if (j<0) continue;
+        if (out[j]){ if (!seen[j]){ seen[j]=1; st[sp++]=j; } } else if (M[j]) touches=true; } }
+    if (touches && Math.hypot(x1-x0+1, y1-y0+1) < minLen) for (const i of comp) out[i]=0;
+  }
+  return out;
+}
+function computeHard(){
+  const {W,H,black} = S, Wt = new Uint8Array(W*H);
+  for (let i=0;i<Wt.length;i++) Wt[i] = black[i] ? 0 : 1;
+  const tb = thinParts(black, W, H, HARD_BLACK_MM/2/25.4*DPI), tw = thinParts(Wt, W, H, HARD_WHITE_MM/2/25.4*DPI);
+  const f = new Uint8Array(W*H); for (let i=0;i<f.length;i++) f[i] = tb[i]||tw[i] ? 1 : 0;
+  // count spots: groups of flagged pixels, ignoring the odd stray pixel
+  const seen = new Uint8Array(W*H), st = new Int32Array(W*H); let n = 0;
+  for (let i0=0;i0<f.length;i0++){ if (!f[i0]||seen[i0]) continue; let sp=0, c=0; st[sp++]=i0; seen[i0]=1;
+    while (sp){ const i=st[--sp], x=i%W; c++;
+      for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<f.length && f[j] && !seen[j]){ seen[j]=1; st[sp++]=j; } }
+    if (c >= 4) n++; }
+  hard = f; hardCount = n;
+  // a soft orange glow so thin bits are easy to spot even when zoomed out
+  const glow = dilate(f, W, H, 0.6/25.4*DPI);
+  hardImg = document.createElement("canvas"); hardImg.width=W; hardImg.height=H;
+  const hc = hardImg.getContext("2d"), id = hc.createImageData(W,H), d = id.data;
+  for (let i=0;i<f.length;i++){ if (!glow[i]) continue; const o=i*4;
+    if (f[i]){ d[o]=235; d[o+1]=110; d[o+2]=0; d[o+3]=230; } else { d[o]=255; d[o+1]=170; d[o+2]=40; d[o+3]=110; } }
+  hc.putImageData(id,0,0);
+}
+function drawHardOverlay(){ if (hardImg) cx.drawImage(hardImg, 0, 0); }
+async function toggleHard(){
+  if (!S) return;
+  hardOn = !hardOn;
+  if (hardOn){ await work("Checking for hard spots…", async () => computeHard());
+    toast(hardCount ? `${hardCount} spot${hardCount>1?"s":""} too thin for a fine marker. Paint over them with Thicken, or tap Fix all.` : "Nothing too thin to color. Nice!"); }
+  render(); syncTB();
+}
+function scheduleHard(){ clearTimeout(hardTimer); hardTimer = setTimeout(() => { if (hardOn && S){ computeHard(); render(); syncTB(); } }, 250); }
+async function fixAllHard(){
+  if (!S || !hard || !hardCount) return;
+  if (!(await ask(`Thicken all ${hardCount} hard spots? Thin lines get wider and gaps too narrow to color around get filled. Undo takes it back.`, "Thicken all"))) return;
+  await work("Thickening…", async () => {
+    snapshot(); thickenIn(hard.slice(), [0,0,S.W-1,S.H-1]);
+    if (hardOn){ computeHard(); render(); }
+  });
+  syncTB();
+}
 
 /* ---------------- rendering ---------------- */
 const cv = $("#cv"), cx = cv.getContext("2d");
 let imgData = null;
-function setupCanvas(){ cv.width=S.W; cv.height=S.H; cv.style.display="block"; imgData = cx.createImageData(S.W,S.H); $("#zoomBtns").style.display="flex"; }
+function setupCanvas(){ hard=null; hardImg=null; hardOn=false; hardCount=0; cv.width=S.W; cv.height=S.H; cv.style.display="block"; imgData = cx.createImageData(S.W,S.H); $("#zoomBtns").style.display="flex"; }
 function hexRGB(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
 function isEdge(i, x, y){ const L=S.labels, l=L[i], W=S.W, H=S.H;
   return (x<W-1 && L[i+1]!==l) || (y<H-1 && L[i+W]!==l) || (x>0 && L[i-1]!==l) || (y>0 && L[i-W]!==l); }
@@ -885,6 +1537,7 @@ function render(){
     const o=i*4; d[o]=r; d[o+1]=g; d[o+2]=b; d[o+3]=255;
   }
   cx.putImageData(imgData,0,0);
+  if (mode === "drawing" && hardOn && hard) drawHardOverlay();
   if (mode === "drawing" && gaps) drawGapOverlay();
   if (mode === "cells") drawDots(cx, 1, 0, 0, "#2b2b2b");
   if (S.hasCells) $("#cellCount").textContent = countCells()+" cells to paint";
@@ -898,6 +1551,20 @@ function markPos(l){
   if (o !== undefined && S.labels[o] === l) return o;
   return S.stats.pos[l];
 }
+/* Marks shrink to fit their cell: an X's arm tips reach 1.16×r from its centre, so r is chosen so the
+   tips (plus the stroke) stay inside the cell, down to 40% of the full size for very thin cells. */
+const MARK_LW = 0.7*1.6/200;          // stroke width in inches (as printed)
+const MARK_MIN = 0.4;                 // smallest mark, as a fraction of full size
+function markRadius(l, p){
+  const R = DOT_R_IN*DPI, lw = MARK_LW*DPI, W=S.W, H=S.H, L=S.labels;
+  const x = p%W, y = (p-x)/W, tip = (S.markStyle||"x")==="o" ? 1 : 1.16, K = Math.ceil(tip*R + lw + 2);
+  let d2 = (K+1)*(K+1);
+  for (let dy=-K; dy<=K; dy++){ const yy=y+dy;
+    for (let dx=-K; dx<=K; dx++){ const q=dx*dx+dy*dy; if (q>=d2) continue; const xx=x+dx;
+      if (xx<0||yy<0||xx>=W||yy>=H||L[yy*W+xx]!==l) d2=q; } }
+  const room = Math.sqrt(d2) - 0.5 - lw/2 - 0.35;     // distance to the cell's edge, less stroke and a hair of air
+  return Math.max(MARK_MIN*R, Math.min(R, room/tip));
+}
 function drawMark(ctx, cxp, cyp, r){
   ctx.beginPath();
   if ((S.markStyle||"x") === "o") ctx.arc(cxp, cyp, r, 0, Math.PI*2);
@@ -905,11 +1572,12 @@ function drawMark(ctx, cxp, cyp, r){
   ctx.stroke();
 }
 function drawDots(ctx, s, ox, oy, color){
-  const st=S.stats, r=DOT_R_IN*DPI*s; ctx.strokeStyle=color; ctx.lineCap="round"; ctx.lineWidth=Math.max(1,0.7*s*DPI/200*1.6);
+  const st=S.stats, R=DOT_R_IN*DPI, lw0=Math.max(1, MARK_LW*DPI*s); ctx.strokeStyle=color; ctx.lineCap="round";
   for (let l=1;l<st.area.length;l++){ if(!st.area[l]) continue; const p=markPos(l); if (p<0) continue; const x=p%S.W, y=(p-x)/S.W;
-    drawMark(ctx, ox+(x+0.5)*s, oy+(y+0.5)*s, r); }
+    const r = markRadius(l, p); ctx.lineWidth = Math.max(Math.min(1, lw0), lw0*Math.sqrt(r/R));   // small marks get a slightly finer line
+    drawMark(ctx, ox+(x+0.5)*s, oy+(y+0.5)*s, r*s); }
   if (ctx===cx && markSel){ const p=markPos(markSel); if (p>=0){ const x=p%S.W, y=(p-x)/S.W;
-    ctx.save(); ctx.strokeStyle="#2f7de1"; ctx.lineWidth=Math.max(2, 2.5/view.z); ctx.beginPath(); ctx.arc(x+0.5, y+0.5, r*2.1, 0, Math.PI*2); ctx.stroke(); ctx.restore(); } }
+    ctx.save(); ctx.strokeStyle="#2f7de1"; ctx.lineWidth=Math.max(2, 2.5/view.z); ctx.beginPath(); ctx.arc(x+0.5, y+0.5, Math.max(R*2.1, 12/view.z), 0, Math.PI*2); ctx.stroke(); ctx.restore(); } }
 }
 /* redraw just the marks over the last full render (fast, for dragging) */
 function redrawMarks(){ cx.putImageData(imgData,0,0); drawDots(cx, 1, 0, 0, "#2b2b2b"); }
@@ -917,13 +1585,45 @@ function redrawMarks(){ cx.putImageData(imgData,0,0); drawDots(cx, 1, 0, 0, "#2b
 /* ---------------- view: pan & zoom ---------------- */
 const vp = $("#vp");
 let view = {z:1, tx:0, ty:0};
-function applyView(){ cv.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.z})`; if (typeof updateBrushDot==="function") updateBrushDot(); if (typeof lastLine!=="undefined" && lastLine) placeNudgeBar(); }
+/* ---- Print size: what the picture measures on paper, a scale bar for the current zoom, and an
+   "actual size" view (approximate: phones and tablets don't report their exact pixel density) ---- */
+const cssPerInch = () => { const t = matchMedia("(pointer:coarse)").matches, m = Math.min(screen.width, screen.height);
+  return !t ? 96 : m >= 700 ? 132 : 153; };                     // desktop / iPad / iPhone CSS pixels per real inch
+let actualSize = false;
+function updateSizeChip(){ try { updatePageInfo(); updateKeepRow(); } catch(_){}
+  const c = $("#sizeChip"); if (!c) return;
+  if (!S || !S.geo || mode==="setup" || mode==="preview"){ c.style.display="none"; return; }
+  c.style.display="flex";
+  const g = S.geo, inch = v => (Math.round(v*10)/10).toString(), cm = v => (Math.round(v*2.54*10)/10).toString();
+  // the paper the picture is really laid out for (not just what the setting says)
+  const pk = typeof paperOf==="function" ? paperOf(g) : null, paper = pk ? $(`#paper option[value="${pk}"]`).textContent.replace(/\s*\(.*\)/,"") : "";
+  c.querySelector(".stxt").innerHTML = `Prints ${inch(g.dw)} × ${inch(g.dh)} in<small>${cm(g.dw)} × ${cm(g.dh)} cm${paper ? " · " + paper + (g.landscape ? ", sideways" : "") : ""}</small>`;
+  // scale bar: 1 cm, 1 in or 1 mm, whichever is a sensible length at this zoom
+  const pxIn = DPI*view.z; let len = pxIn/2.54, lab = "1 cm";
+  if (len > 140){ len = pxIn/25.4*5; lab = "5 mm"; } if (len > 140){ len = pxIn/25.4; lab = "1 mm"; }
+  if (len < 24){ len = pxIn; lab = "1 in"; }
+  c.querySelector(".sbar i").style.width = Math.round(len)+"px"; c.querySelector(".sbar b").textContent = lab + (actualSize ? " · actual size" : " · tap for actual size");
+  c.classList.toggle("actual", actualSize);
+}
+$("#sizeChip").onclick = () => {
+  if (!S) return; actualSize = !actualSize;
+  if (actualSize){
+    const r = vp.getBoundingClientRect(), z = cssPerInch()/DPI, cxp = r.width/2, cyp = r.height/2;
+    const ix = (cxp - view.tx)/view.z, iy = (cyp - view.ty)/view.z;     // keep the middle of the screen in place
+    view = {z, tx: cxp - ix*z, ty: cyp - iy*z}; applyView();
+    toast("About actual size: what's on screen now is roughly how big it prints. Hold a ruler up to check.", 4000);
+  } else fit();
+  updateSizeChip(); track("actualSize", actualSize);
+};
+function applyView(){ cv.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.z})`; if (actualSize && Math.abs(view.z - cssPerInch()/DPI) > 0.02*view.z) actualSize = false; updateSizeChip(); if (cropUI) placeCrop(); if (typeof updateBrushDot==="function") updateBrushDot(); if (typeof lastLine!=="undefined" && lastLine) placeNudgeBar(); }
 function fit(){ if(!S) return; const r=vp.getBoundingClientRect(); const z=Math.min((r.width-24)/S.W,(r.height-24)/S.H); view={z, tx:(r.width-S.W*z)/2, ty:(r.height-S.H*z)/2}; applyView(); }
 function zoomAt(f, sx, sy){ const z=Math.min(8,Math.max(0.05,view.z*f)); const k=z/view.z; view.tx = sx-(sx-view.tx)*k; view.ty = sy-(sy-view.ty)*k; view.z=z; applyView(); }
 function toImg(clientX, clientY){ const r=vp.getBoundingClientRect(); return [(clientX-r.left-view.tx)/view.z, (clientY-r.top-view.ty)/view.z]; }
 $("#zIn").onclick = () => { const r=vp.getBoundingClientRect(); zoomAt(1.4, r.width/2, r.height/2); };
 $("#zOut").onclick = () => { const r=vp.getBoundingClientRect(); zoomAt(1/1.4, r.width/2, r.height/2); };
 $("#zFit").onclick = fit;
+document.addEventListener("selectstart", e => { if (!e.target.closest || !e.target.closest("input,textarea")) e.preventDefault(); });
+vp.addEventListener("contextmenu", e => e.preventDefault());
 vp.addEventListener("wheel", e => { if(!S) return; e.preventDefault(); const r=vp.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*0.0015), e.clientX-r.left, e.clientY-r.top); }, {passive:false});
 window.addEventListener("resize", () => { if (S) fit(); });
 
@@ -935,7 +1635,7 @@ function brushMode(){ return (mode==="areas" && (areaTool==="brush" || areaTool=
    (or soon into a freehand stroke) means pinch-zoom / pan, and nothing is painted. */
 const START_MOVE = 6;   // screen px before a press becomes a stroke
 function strokeKind(){
-  if (mode==="drawing") return (strokeMode==="line" && (drawTool==="black"||drawTool==="white")) ? "line" : "touch";
+  if (mode==="drawing") return drawTool==="straighten" || (strokeMode==="line" && (drawTool==="black"||drawTool==="white")) ? "line" : "touch";
   return "paint";
 }
 function beginStroke(g, clientX, clientY){
@@ -944,13 +1644,26 @@ function beginStroke(g, clientX, clientY){
   else if (g.kind==="touch"){ startTouch(ev); gesture.t0 = Date.now(); touchAt(clientX, clientY); }
   else { startPaint(ev); if (gesture) paintAt(clientX, clientY); }
 }
+/* press and hold in Cells = peek at the finished picture */
+let peekFrom = null;
+function peek(on){
+  if (on && !peekFrom){ peekFrom = mode; mode = "preview"; render(); $("#markBar").style.display="none"; }
+  else if (!on && peekFrom){ mode = peekFrom; peekFrom = null; render(); if (markSel) $("#markBar").style.display="flex"; }
+}
+/* two-finger double tap = undo: two quick two-finger taps that don't move */
+let twoTap = null, lastTwoTap = 0;
 function startPinch(){
+  if (gesture && gesture.hold){ clearTimeout(gesture.hold); if (gesture.peek) peek(false); }
+  twoTap = {t0: Date.now(), moved: false, starts: new Map([...ptrs].map(([id,p]) => [id, {...p}]))};
   const [a,b] = [...ptrs.values()];
   gesture = {type:"pinch", d:Math.hypot(a.x-b.x,a.y-b.y), mx:(a.x+b.x)/2, my:(a.y+b.y)/2};
 }
-vp.addEventListener("pointerdown", e => {
-  if (!S || e.target.closest("button, #saveBar, .zoom, #nudgeBar")) return;   // let on-canvas buttons work
-  vp.setPointerCapture(e.pointerId);
+vp.addEventListener("pointerdown", e => { tapMod = e.shiftKey || e.metaKey || e.ctrlKey;
+  if (!S || e.target.closest("button, #saveBar, .zoom, #nudgeBar, #cropBox, #cropBar")) return;   // let on-canvas buttons work
+  // A first finger means no other finger is down. If we still think one is (its lift got lost, e.g.
+  // to an iOS system gesture), forget it, or every new touch would be taken as a pinch.
+  if (e.isPrimary && ptrs.size) resetPointers();
+  try { vp.setPointerCapture(e.pointerId); } catch(_){}
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
   if (ptrs.size >= 2){
     if (gesture && gesture.type==="line"){
@@ -967,12 +1680,16 @@ vp.addEventListener("pointerdown", e => {
     if (l){ gesture = {type:"markdrag", id:e.pointerId, l, sx:e.clientX, sy:e.clientY, moved:false, from:markPos(l)}; return; }
   }
   if (brushMode()) gesture = {type:"pending", id:e.pointerId, sx:e.clientX, sy:e.clientY, kind:strokeKind()};
-  else gesture = {type:"tap", sx:e.clientX, sy:e.clientY, lx:e.clientX, ly:e.clientY, moved:false};
+  else {
+    gesture = {type:"tap", sx:e.clientX, sy:e.clientY, lx:e.clientX, ly:e.clientY, moved:false};
+    if (mode==="cells"){ const g = gesture; g.hold = setTimeout(() => { if (gesture===g && !g.moved && ptrs.size===1){ g.peek = true; peek(true); } }, 420); }
+  }
 });
 vp.addEventListener("pointermove", e => {
   if (S && brushMode() && e.pointerType==="mouse") showCursor(e);
   if (!ptrs.has(e.pointerId)) return;
   ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (twoTap && !twoTap.moved){ const st = twoTap.starts.get(e.pointerId); if (!st || Math.hypot(e.clientX-st.x, e.clientY-st.y) > 12) twoTap.moved = true; }
   if (!gesture) return;
   if (gesture.type==="markdrag"){
     if (e.pointerId!==gesture.id) return;
@@ -993,7 +1710,7 @@ vp.addEventListener("pointermove", e => {
     view.tx += mx-gesture.mx; view.ty += my-gesture.my; zoomAt(d/gesture.d, mx-r.left, my-r.top);
     gesture.d=d; gesture.mx=mx; gesture.my=my; updateBrushDot();
   } else if (gesture.type==="tap"){
-    if (Math.hypot(e.clientX-gesture.sx, e.clientY-gesture.sy) > 8) gesture.moved = true;
+    if (Math.hypot(e.clientX-gesture.sx, e.clientY-gesture.sy) > 8){ gesture.moved = true; if (gesture.hold && !gesture.peek) clearTimeout(gesture.hold); }
     if (gesture.moved){ view.tx += e.clientX-gesture.lx; view.ty += e.clientY-gesture.ly; applyView(); }
     gesture.lx=e.clientX; gesture.ly=e.clientY;
   } else if (gesture.type==="paint"){ paintAt(e.clientX, e.clientY); }
@@ -1002,6 +1719,14 @@ vp.addEventListener("pointermove", e => {
 function endPtr(e){
   if (!ptrs.has(e.pointerId)) return;
   ptrs.delete(e.pointerId);
+  if (twoTap && ptrs.size===0){
+    const t = twoTap; twoTap = null;
+    if (!t.moved && Date.now()-t.t0 < 350){
+      const now = Date.now();
+      if (now - lastTwoTap < 500){ lastTwoTap = 0; if (S && S.undo.length){ undo(); toast("Undo"); } }
+      else lastTwoTap = now;
+    }
+  }
   if (!gesture) return;
   if (gesture.type==="markdrag"){
     const g = gesture; gesture = null;
@@ -1011,6 +1736,7 @@ function endPtr(e){
   if (gesture.type==="pending"){
     // a press without moving: one dab of the brush (no dab for a line)
     const g = gesture; gesture = null;
+    if (ptrs.size===0 && drawTool==="bold"){ removeThinAt(...toImg(g.sx, g.sy).map(Math.floor)); return; }
     if (ptrs.size===0 && g.kind!=="line"){ beginStroke(g, g.sx, g.sy); if (g.kind==="touch") finishTouch(); else finishPaint(false); }
     return;
   }
@@ -1019,17 +1745,36 @@ function endPtr(e){
     else gesture.snapIds.delete(e.pointerId);   // snap stays until the drawing finger moves again
     return;
   }
-  if (gesture.type==="tap" && ptrs.size===0){ if (!gesture.moved) onTap(e.clientX, e.clientY); gesture=null; }
+  if (gesture.type==="tap" && ptrs.size===0){
+    clearTimeout(gesture.hold);
+    if (gesture.peek) peek(false); else if (!gesture.moved) onTap(e.clientX, e.clientY);
+    gesture=null; }
   else if (gesture.type==="paint" && ptrs.size===0){ finishPaint(false); }
   else if (gesture.type==="touch" && ptrs.size===0){ finishTouch(); }
   else if (gesture.type==="pinch" && ptrs.size<2){ gesture = ptrs.size ? {type:"tap", sx:0, sy:0, lx:[...ptrs.values()][0].x, ly:[...ptrs.values()][0].y, moved:true} : null; }
 }
 vp.addEventListener("pointerup", endPtr); vp.addEventListener("pointercancel", endPtr);
+vp.addEventListener("lostpointercapture", endPtr);
+// belt and braces: a lift anywhere on the page still counts
+addEventListener("pointerup", e => { if (ptrs.has(e.pointerId)) endPtr(e); }, true);
+addEventListener("pointercancel", e => { if (ptrs.has(e.pointerId)) endPtr(e); }, true);
+function resetPointers(){
+  const g = gesture; gesture = null; ptrs.clear(); twoTap = null;
+  if (!g) return;
+  try {
+    if (g.type==="touch") finishTouch();
+    else if (g.type==="paint") finishPaint(false);
+    else if (g.type==="line"){ gesture = g; finishLine(); gesture = null; }
+    else if (g.type==="tap"){ clearTimeout(g.hold); if (g.peek) peek(false); }
+  } catch(_){}
+  track("ptrReset", g.type);
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState==="hidden") resetPointers(); });
 vp.addEventListener("pointerleave", () => { $("#brushCursor").style.display="none"; });
 
 function showCursor(e){ const c=$("#brushCursor"), r=vp.getBoundingClientRect(), d=brushR()*2*view.z; c.style.display="block"; c.style.width=c.style.height=d+"px"; c.style.left=(e.clientX-r.left-d/2)+"px"; c.style.top=(e.clientY-r.top-d/2)+"px"; }
 const BRUSH_MM = [0.3,0.4,0.5,0.6,0.8,1,1.2,1.5,2,2.5,3,4,5,6,8,10,12,15,20];
-let dSizeMm = 2;
+let dSizeMm = 1;
 const brushR = () => mode==="drawing" ? Math.max(0.6, dSizeMm/25.4*DPI/2) : (+$("#brush").value)*DPI/2;
 function fmtMm(v){ return (v<1 ? v.toFixed(1) : String(+v.toFixed(1))) + " mm"; }
 function updateBrushDot(){
@@ -1054,6 +1799,7 @@ function startTouch(e){
   snapshot();
   gesture = {type:"touch"};
   touchG = {val: drawTool==="black" ? 1 : drawTool==="white" ? 2 : 0, last:null};
+  if (drawTool==="bold"){ touchG.bold = new Uint8Array(S.W*S.H); touchG.box = [1e9,1e9,-1,-1]; }
   touchAt(e.clientX, e.clientY);
 }
 function touchDisc(cxp, cyp, r, box){
@@ -1067,22 +1813,132 @@ function touchDisc(cxp, cyp, r, box){
   }
   box[0]=Math.min(box[0],x0); box[1]=Math.min(box[1],y0); box[2]=Math.max(box[2],x1); box[3]=Math.max(box[3],y1);
 }
+/* Paint a straight band of even width from (ax,ay) to (bx,by): every pixel whose centre lies within
+   r of the segment. Unlike a row of round dabs, the edges come out clean at any brush size. */
+function touchSeg(ax, ay, bx, by, r, box){
+  const {W,H,touch,base,black} = S, d = imgData.data;
+  r = Math.max(r, 0.71);                                  // never thinner than one pixel
+  const x0=Math.max(0,Math.floor(Math.min(ax,bx)-r)), x1=Math.min(W-1,Math.ceil(Math.max(ax,bx)+r));
+  const y0=Math.max(0,Math.floor(Math.min(ay,by)-r)), y1=Math.min(H-1,Math.ceil(Math.max(ay,by)+r));
+  const vx=bx-ax, vy=by-ay, vv=vx*vx+vy*vy, r2=r*r;
+  for (let y=y0;y<=y1;y++) for (let x=x0;x<=x1;x++){
+    const px=x+0.5-ax, py=y+0.5-ay, t = vv ? Math.max(0, Math.min(1, (px*vx+py*vy)/vv)) : 0;
+    const dx=px-t*vx, dy=py-t*vy; if (dx*dx+dy*dy > r2) continue;
+    const i=y*W+x;
+    if (touchG.bold){ touchG.bold[i]=1; const o=i*4; if (black[i]){ d[o]=70; d[o+1]=60; d[o+2]=0; } else { d[o]=255; d[o+1]=226; d[o+2]=90; } continue; }
+    touch[i]=touchG.val;
+    const v = touchG.val===1 ? 1 : touchG.val===2 ? 0 : base[i];
+    black[i]=v; const o=i*4, c=v?22:255; d[o]=d[o+1]=d[o+2]=c;
+  }
+  box[0]=Math.min(box[0],x0); box[1]=Math.min(box[1],y0); box[2]=Math.max(box[2],x1); box[3]=Math.max(box[3],y1);
+  if (touchG.bold){ const b=touchG.box; b[0]=Math.min(b[0],x0); b[1]=Math.min(b[1],y0); b[2]=Math.max(b[2],x1); b[3]=Math.max(b[3],y1); }
+}
 function touchAt(clientX, clientY){
   if (!touchG) return;
   const [px, py] = toImg(clientX, clientY), r = brushR(), box=[1e9,1e9,-1,-1];
   // fill in between pointer events so fast strokes stay continuous
-  const pts = []; const L = touchG.last;
-  if (L){ const dist=Math.hypot(px-L[0],py-L[1]), steps=Math.max(1,Math.ceil(dist/(r*0.5))); for (let k=1;k<=steps;k++) pts.push([L[0]+(px-L[0])*k/steps, L[1]+(py-L[1])*k/steps]); }
-  else pts.push([px,py]);
-  for (const [x,y] of pts) touchDisc(x, y, r, box);
+  const L = touchG.last || [px, py];
+  touchSeg(L[0], L[1], px, py, r, box);
   touchG.last=[px,py];
   if (box[2]>=0) cx.putImageData(imgData, 0, 0, box[0], box[1], box[2]-box[0]+1, box[3]-box[1]+1);
 }
-function finishTouch(){ touchG=null; gesture=null; endLastLine(); drawingChanged(); }
+function finishTouch(){
+  const g = touchG; touchG=null; gesture=null; endLastLine();
+  if (g && g.bold){ thickenIn(g.bold, g.box); return; }
+  drawingChanged();
+}
+/* Thicken: inside the painted area, thin black lines are widened and white gaps too narrow to
+   colour comfortably are filled, so busy stripes and grids become easier to paint. Thick shapes
+   are left as they are. Everything changed is a touch-up, so it shows in "Show changes" and undoes. */
+const THICK_MM = 1.1, THICK_REACH_MM = 60;
+/* follow thin pixels outward from the seeds (8-connected), up to `reach` steps */
+function followThin(thin, seed, bw, bh, reach){
+  const n=bw*bh, dist=new Int32Array(n).fill(-1), q=new Int32Array(n); let h=0, t=0;
+  for (let k=0;k<n;k++) if (thin[k] && seed[k]){ dist[k]=0; q[t++]=k; }
+  while (h<t){ const k=q[h++], x=k%bw, y=(k-x)/bw; if (dist[k] >= reach) continue;
+    for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ const X=x+dx, Y=y+dy; if ((!dx&&!dy)||X<0||Y<0||X>=bw||Y>=bh) continue;
+      const j=Y*bw+X; if (thin[j] && dist[j]<0){ dist[j]=dist[k]+1; q[t++]=j; } } }
+  const out=new Uint8Array(n); for (let k=0;k<n;k++) out[k] = dist[k]>=0 ? 1 : 0; return out;
+}
+/* Tap with Thicken: remove the thin line (or thin gap) under the finger, filling it with whatever
+   surrounds it. Handy for thinning out a tight row of stripes before widening the ones left. */
+function removeThinAt(x, y){
+  if (!S || x<0 || y<0 || x>=S.W || y>=S.H) return;
+  const {W,H,black,touch} = S, mm = DPI/25.4, T = THICK_MM*mm, R = Math.ceil(40*mm);
+  const x0=Math.max(0,x-R), y0=Math.max(0,y-R), x1=Math.min(W-1,x+R), y1=Math.min(H-1,y+R), bw=x1-x0+1, bh=y1-y0+1, n=bw*bh;
+  // find a thin bit within a finger's width of the tap
+  const C0 = black[y*W+x], X = new Uint8Array(n);
+  let best = -1, bd = 1e9, C = C0;
+  for (const c of [C0, 1-C0]){
+    for (let k=0;k<n;k++) X[k] = black[(((k/bw)|0)+y0)*W + (k%bw)+x0] === c ? 1 : 0;
+    const op = opening(X, bw, bh, T/2), lx=x-x0, ly=y-y0, rr=Math.ceil(1.2*mm);
+    for (let dy=-rr;dy<=rr;dy++) for (let dx=-rr;dx<=rr;dx++){ const X2=lx+dx, Y2=ly+dy; if (X2<0||Y2<0||X2>=bw||Y2>=bh) continue;
+      const k=Y2*bw+X2, d=dx*dx+dy*dy; if (X[k] && !op[k] && d<bd){ bd=d; best=k; C=c; } }
+    if (best >= 0) { var OP = op; break; }
+  }
+  if (best < 0){ toast("Tap right on a thin line to remove it"); return; }
+  for (let k=0;k<n;k++) X[k] = black[(((k/bw)|0)+y0)*W + (k%bw)+x0] === C ? 1 : 0;
+  // the thin part of that shape, connected to the tap
+  const thin = new Uint8Array(n); for (let k=0;k<n;k++) thin[k] = X[k] && !OP[k] ? 1 : 0;
+  const seen = new Uint8Array(n), st = new Int32Array(n), comp = []; let sp=0; st[sp++]=best; seen[best]=1;
+  while (sp){ const k=st[--sp], kx=k%bw; comp.push(k);
+    for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ const X2=kx+dx, Y2=((k/bw)|0)+dy; if (X2<0||Y2<0||X2>=bw||Y2>=bh) continue; const j=Y2*bw+X2; if (thin[j]&&!seen[j]){ seen[j]=1; st[sp++]=j; } } }
+  snapshot();
+  for (const k of comp){ const i=(((k/bw)|0)+y0)*W + (k%bw)+x0; black[i]=1-C; touch[i] = C ? 2 : 1; }
+  // tidy the stubs where it met other shapes: small thin scraps right next to it
+  const D = new Uint8Array(n); for (const k of comp) D[k]=1;
+  const near = dilate(D, bw, bh, 1.5*T);
+  for (let k=0;k<n;k++) X[k] = black[(((k/bw)|0)+y0)*W + (k%bw)+x0] === C ? 1 : 0;
+  const keep = opening(X, bw, bh, T/2), seen2 = new Uint8Array(n);
+  for (let k0=0;k0<n;k0++){ if (!near[k0] || !X[k0] || keep[k0] || seen2[k0]) continue;
+    const c2=[]; sp=0; st[sp++]=k0; seen2[k0]=1;
+    while (sp){ const k=st[--sp], kx=k%bw; c2.push(k);
+      for (const j of [kx>0?k-1:-1, kx<bw-1?k+1:-1, k-bw, k+bw]) if (j>=0&&j<n&&near[j]&&X[j]&&!keep[j]&&!seen2[j]){ seen2[j]=1; st[sp++]=j; } }
+    if (c2.length <= 3*mm*mm) for (const k of c2){ const i=(((k/bw)|0)+y0)*W + (k%bw)+x0; black[i]=1-C; touch[i] = C ? 2 : 1; } }
+  render(); drawingChanged(); toast("Removed · undo to bring it back");
+}
+function thickenIn(mask, box){
+  const {W,H,black,touch} = S, T = THICK_MM/25.4*DPI, r = T/2, reach = Math.round(THICK_REACH_MM/25.4*DPI);
+  if (box[2] < 0){ S.undo.pop(); updateUndo(); render(); return; }
+  const pad = reach + Math.ceil(T*2) + 4;
+  const x0=Math.max(0,box[0]-pad), y0=Math.max(0,box[1]-pad), x1=Math.min(W-1,box[2]+pad), y1=Math.min(H-1,box[3]+pad);
+  const bw=x1-x0+1, bh=y1-y0+1, n=bw*bh, B=new Uint8Array(n), M=new Uint8Array(n);
+  for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const i=(y+y0)*W+x+x0, k=y*bw+x; B[k]=black[i]; M[k]=mask[i]; }
+  // Thin features of either colour (black lines on white, or white slits on black) are widened
+  // into the solid area around them, but only where that area is thick enough to spare it, so
+  // both colours keep their shapes. Only gaps squeezed between features on both sides (dense
+  // stripes) are filled in, as the last resort.
+  const g = Math.max(1, r-1.2), Wt = new Uint8Array(n);
+  for (let k=0;k<n;k++) Wt[k] = B[k] ? 0 : 1;
+  const thickB = opening(B, bw, bh, r), thickW = opening(Wt, bw, bh, r);
+  // the neighbouring area can give up room as long as it stays wide enough to colour (or colour around)
+  const keepB = HARD_BLACK_MM/2/25.4*DPI, keepW = HARD_WHITE_MM/2/25.4*DPI;
+  const spareB = opening(B, bw, bh, keepB+g), spareW = opening(Wt, bw, bh, keepW+g);
+  const dB = edt2(thickB, bw, bh), dW = edt2(thickW, bw, bh), thinB = new Uint8Array(n), thinW = new Uint8Array(n);
+  for (let k=0;k<n;k++){
+    thinB[k] = B[k] && !thickB[k] && dB[k] > (r*0.9)**2 ? 1 : 0;     // not just a rounded-off corner
+    thinW[k] = Wt[k] && !thickW[k] && dW[k] > (r*0.9)**2 ? 1 : 0; }
+  const selB = followThin(thinB, M, bw, bh, reach), selW = followThin(thinW, M, bw, bh, reach);
+  const gB = dilate(selB, bw, bh, g), gW = dilate(selW, bw, bh, g), B2 = B.slice();
+  for (let k=0;k<n;k++){
+    if (gB[k] && !B[k] && spareW[k]) B2[k]=1;          // black line widens into roomy white
+    else if (gW[k] && B[k] && spareB[k]) B2[k]=0;      // white slit widens into roomy black
+  }
+  // what's still a hair-thin white gap after that (packed between neighbours) gets filled
+  const Wt2 = new Uint8Array(n); for (let k=0;k<n;k++) Wt2[k] = B2[k] ? 0 : 1;
+  const ok2 = opening(Wt2, bw, bh, keepW);
+  for (let k=0;k<n;k++) if (selW[k] && Wt2[k] && !ok2[k]) B2[k]=1;
+  let changed=0;
+  for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const k=y*bw+x, i=(y+y0)*W+x+x0;
+    if (B2[k] !== black[i]){ black[i]=B2[k]; touch[i] = B2[k] ? 1 : 2; changed++; } }
+  render();
+  if (!changed){ S.undo.pop(); updateUndo(); toast("Nothing thin enough to change there"); return; }
+  drawingChanged(); toast("Thickened · undo to take it back");
+}
 function cancelTouch(){
   // undo the stroke that just started (its snapshot is the last one on the stack)
   const u = S.undo.pop(); touchG=null; gesture=null;
-  if (u){ S.touch=u.touch; S.black=u.black; } updateUndo(); render();
+  if (u){ S.touch=up(u.touch); S.black=up(u.black); } updateUndo(); render();
 }
 
 /* --- straight lines --- */
@@ -1099,24 +1955,123 @@ function lineEnd(){
 function drawLinePreview(){
   const ov = $("#lineOverlay"); if (!gesture || gesture.type!=="line"){ ov.style.display="none"; return; }
   const [x0,y0,x1,y1] = lineEnd(), sx = x => view.tx + x*view.z, sy = y => view.ty + y*view.z, w = Math.max(2, brushR()*2*view.z);
-  const black = drawTool==="black", snapped = gesture.snap || shiftDown;
-  for (const [id, col, width] of [["#lineShadow", black ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.6)", w+3], ["#linePrev", black ? "rgba(20,20,20,.85)" : "rgba(255,255,255,.95)", w]]){
+  const black = drawTool==="black", snapped = gesture.snap || shiftDown, str = drawTool==="straighten";
+  const sw = Math.max(8, STR_LOOK*view.z);
+  for (const [id, col, width] of str ? [["#lineShadow","rgba(47,125,225,.25)",sw],["#linePrev","rgba(47,125,225,.9)",2]]
+                                       : [["#lineShadow", black ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.6)", w+3], ["#linePrev", black ? "rgba(20,20,20,.85)" : "rgba(255,255,255,.95)", w]]){
     const l=$(id); l.setAttribute("x1",sx(x0)); l.setAttribute("y1",sy(y0)); l.setAttribute("x2",sx(x1)); l.setAttribute("y2",sy(y1));
     l.setAttribute("stroke", snapped && id==="#lineShadow" ? "#2f7de1" : col); l.setAttribute("stroke-width", width);
   }
   ov.style.display="block";
 }
+/* --- Straighten: drag roughly along a bumpy edge. The edge itself is found and fitted with a
+   straight line (snapped level/upright when close). Then only the small bumps and dents that
+   stick off that line are flipped; anything bigger (a line joining the edge, a corner) is left. --- */
+const median = a => { const b = Float64Array.from(a).sort(); const n=b.length; return n ? (n&1 ? b[n>>1] : (b[n/2-1]+b[n/2])/2) : 0; };
+const STR_LOOK = 1.2/25.4*DPI;     // how far from the drag to look for the edge
+const STR_BUMP = 0.45/25.4*DPI;    // bumps/dents up to this far off the line get fixed
+function straightenAlong(ax, ay, bx, by){
+  const {W,H,black} = S;
+  const len = Math.hypot(bx-ax, by-ay); if (len < 4){ toast("Drag along the edge you want to straighten"); return; }
+  const ux=(bx-ax)/len, uy=(by-ay)/len, nx=-uy, ny=ux, look = STR_LOOK;
+  // 1) boundary points (midway between a black pixel and a white neighbour) near the drag,
+  //    each with which way black→white faces across the drag
+  const x0=Math.max(1,Math.floor(Math.min(ax,bx)-look)), x1=Math.min(W-2,Math.ceil(Math.max(ax,bx)+look));
+  const y0=Math.max(1,Math.floor(Math.min(ay,by)-look)), y1=Math.min(H-2,Math.ceil(Math.max(ay,by)+look));
+  const P = [];   // x, y, d (distance from drag), facing sign
+  for (let y=y0;y<=y1;y++) for (let x=x0;x<=x1;x++){
+    const i=y*W+x; if (!black[i]) continue;
+    for (const [ox,oy,o] of [[1,0,1],[-1,0,-1],[0,1,W],[0,-1,-W]]){
+      if (black[i+o]) continue;
+      const qx=x+0.5+ox*0.5, qy=y+0.5+oy*0.5, px=qx-ax, py=qy-ay, t=px*ux+py*uy, d=px*nx+py*ny;
+      if (t<-1 || t>len+1 || Math.abs(d)>look) continue;
+      const f = ox*nx+oy*ny; if (Math.abs(f) < 0.3) continue;   // runs across the drag, not along it
+      P.push([qx, qy, d, f>0 ? 1 : -1]);
+    }
+  }
+  if (P.length < 6){ toast("No edge found along that drag. Try dragging right on the edge."); return; }
+  // keep the edge that faces the way of the points closest to the drag (not the far side of a thin line)
+  let wp=0, wn=0; for (const p of P){ const w = 1/(1+Math.abs(p[2])); if (p[3]>0) wp+=w; else wn+=w; }
+  const face = wp>=wn ? 1 : -1;
+  let pts = P.filter(p => p[3]===face);
+  // 2) robust line fit: fit, drop outliers, refit
+  let cxm, cym, dx=ux, dy=uy;
+  const fit = q => {
+    cxm=0; cym=0; for (const p of q){ cxm+=p[0]; cym+=p[1]; } cxm/=q.length; cym/=q.length;
+    let sxx=0, syy=0, sxy=0; for (const p of q){ const ex=p[0]-cxm, ey=p[1]-cym; sxx+=ex*ex; syy+=ey*ey; sxy+=ex*ey; }
+    const th = 0.5*Math.atan2(2*sxy, sxx-syy); let fx=Math.cos(th), fy=Math.sin(th);
+    if (Math.abs(fx*ux+fy*uy) < 0.8){ fx=ux; fy=uy; }        // edge doesn't follow the drag: trust the drag
+    if (fx*ux+fy*uy < 0){ fx=-fx; fy=-fy; }
+    dx=fx; dy=fy;
+  };
+  const resid = p => (p[0]-cxm)*(-dy) + (p[1]-cym)*dx;
+  fit(pts);
+  for (const lim of [STR_BUMP*1.6, STR_BUMP*1.2, STR_BUMP]){
+    const med = median(pts.map(resid)); const q = pts.filter(p => Math.abs(resid(p)-med) <= lim);
+    if (q.length < 6) break; pts = q; fit(pts);
+  }
+  let deg = ((Math.atan2(dy,dx)*180/Math.PI)%180+180)%180;
+  let snapTo = [0,90,180].find(a => Math.abs(deg-a) < 3);
+  if (snapTo !== undefined){   // only snap if the edge really is level/upright along its whole length
+    const sx = snapTo===90 ? 0 : 1, sy = snapTo===90 ? 1 : 0;
+    const r = pts.map(p => (p[0]-cxm)*(-sy) + (p[1]-cym)*sx), m = median(r);
+    const spread = median(r.map(v => Math.abs(v-m)));
+    const tr = pts.map(p => (p[0]-cxm)*sx + (p[1]-cym)*sy); let lo=1e9, hi=-1e9; for (const v of tr){ if (v<lo) lo=v; if (v>hi) hi=v; }
+    const drift = (hi-lo) * Math.sin(Math.abs(deg-snapTo)*Math.PI/180);
+    if (drift > 1.5 && spread > 0.6) snapTo = undefined;
+  }
+  if (snapTo !== undefined){ const s = (snapTo===90 ? dy : dx) >= 0 ? 1 : -1; dx = snapTo===90 ? 0 : s; dy = snapTo===90 ? s : 0; }
+  // line offset: the median boundary position, so the fewest pixels change
+  const off = median(pts.map(resid)); const mx=-dy, my=dx; cxm += mx*off; cym += my*off;
+  // the line runs only as far as the edge does
+  let t0=1e9, t1=-1e9; for (const p of pts){ const t=(p[0]-cxm)*dx+(p[1]-cym)*dy; if (t<t0) t0=t; if (t>t1) t1=t; }
+  // black is on the side the boundary normals point away from
+  const fX = face*nx, fY = face*ny, blackPos = (fX*mx+fY*my) < 0;   // normal points black→white
+  // 3) pixels near the line that are on the wrong side; group them, fix only small bumps/dents
+  const R = Math.ceil(STR_BUMP)+2, bx0=Math.max(0,Math.floor(Math.min(cxm+dx*t0,cxm+dx*t1)-R-1)), bx1=Math.min(W-1,Math.ceil(Math.max(cxm+dx*t0,cxm+dx*t1)+R+1));
+  const by0=Math.max(0,Math.floor(Math.min(cym+dy*t0,cym+dy*t1)-R-1)), by1=Math.min(H-1,Math.ceil(Math.max(cym+dy*t0,cym+dy*t1)+R+1));
+  const bw=bx1-bx0+1, bh=by1-by0+1, D=new Float32Array(bw*bh).fill(NaN), wrong=new Uint8Array(bw*bh);
+  for (let y=by0;y<=by1;y++) for (let x=bx0;x<=bx1;x++){
+    const px=x+0.5-cxm, py=y+0.5-cym, t=px*dx+py*dy, d=px*mx+py*my;
+    if (t<t0-0.5 || t>t1+0.5 || Math.abs(d)>R) continue;
+    const k=(y-by0)*bw+(x-bx0); D[k]=d;
+    const want = (d>=0) === blackPos ? 1 : 0;
+    if (black[y*W+x] !== want) wrong[k]=1;
+  }
+  const seen=new Uint8Array(bw*bh), fixes=[];
+  for (let k0=0;k0<bw*bh;k0++){
+    if (!wrong[k0] || seen[k0]) continue;
+    const comp=[k0]; seen[k0]=1; let ok=true, near=false;
+    for (let h=0; h<comp.length; h++){
+      const k=comp[h], d=Math.abs(D[k]); if (d > STR_BUMP) ok=false; if (d < 1) near=true;
+      const x=k%bw, y=(k/bw)|0;
+      for (const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const X=x+ox, Y=y+oy; if (X<0||Y<0||X>=bw||Y>=bh) { ok=false; continue; }
+        const j=Y*bw+X;
+        if (isNaN(D[j])){ if (black[(Y+by0)*W+X+bx0] === black[(y+by0)*W+x+bx0]) ok=false; continue; }  // carries on past the ends: a real shape
+        if (wrong[j] && !seen[j]){ seen[j]=1; comp.push(j); }
+      }
+    }
+    if (ok && near) for (const k of comp) fixes.push((((k/bw)|0)+by0)*W + (k%bw)+bx0);
+  }
+  if (!fixes.length){ toast("Already straight"); return; }
+  snapshot();
+  for (const i of fixes){ const v = black[i] ? 0 : 1; black[i]=v; S.touch[i] = v ? 1 : 2; }
+  render(); drawingChanged();
+  toast("Straightened · " + fixes.length + " px fixed" + (snapTo!==undefined ? (snapTo===90 ? " (upright)" : " (level)") : ""));
+}
 let lastLine = null;   // the line just drawn, which can still be nudged or resized
 function paintLine(L){
   touchG = {val:L.val, last:null};
-  const {x0,y0,x1,y1,r} = L, box=[1e9,1e9,-1,-1], len=Math.hypot(x1-x0,y1-y0), steps=Math.max(1, Math.ceil(len/Math.max(0.5, r*0.35)));
-  for (let k=0;k<=steps;k++) touchDisc(x0+(x1-x0)*k/steps, y0+(y1-y0)*k/steps, r, box);
+  const {x0,y0,x1,y1,r} = L, box=[1e9,1e9,-1,-1];
+  touchSeg(x0, y0, x1, y1, r, box);
   touchG = null; return box;
 }
 function finishLine(){
   endGaps();
   const [x0,y0,x1,y1] = lineEnd();
   gesture = null; $("#lineOverlay").style.display="none";
+  if (drawTool==="straighten"){ endLastLine(); straightenAlong(x0,y0,x1,y1); return; }
   endLastLine();
   snapshot();
   lastLine = {x0,y0,x1,y1, r:brushR(), val: drawTool==="black" ? 1 : 2, before:S.touch.slice()};
@@ -1154,10 +2109,10 @@ function nearestMark(ix, iy){
   return best;
 }
 function markFits(l, x, y){
-  const r = Math.ceil(DOT_R_IN*DPI*0.9), W=S.W, H=S.H, L=S.labels;
-  for (const [dx,dy] of [[0,0],[r,0],[-r,0],[0,r],[0,-r],[r,r],[-r,-r],[r,-r],[-r,r]]){
-    const xx=x+dx, yy=y+dy; if (xx<0||yy<0||xx>=W||yy>=H||L[yy*W+xx]!==l) return false; }
-  return true;
+  const W=S.W, H=S.H; if (x<0||y<0||x>=W||y>=H||S.labels[y*W+x]!==l) return false;
+  // anywhere the mark can sit at (nearly) the size it has at the cell's roomiest spot
+  const best = S.stats && S.stats.pos[l] >= 0 ? markRadius(l, S.stats.pos[l]) : DOT_R_IN*DPI;
+  return markRadius(l, y*W+x) >= best*0.8 - 0.01;
 }
 let markNudged = false;   // one undo step covers a run of nudges on the same mark
 function setMarkSel(l){ if (l !== markSel) markNudged = false; markSel = l; $("#markBar").style.display = (l && marksMode()) ? "flex" : "none"; redrawMarks(); }
@@ -1169,6 +2124,7 @@ function onMarkTap(x, y){
   if (c) toast("This cell already has a mark. Drag it to move it.");
   setMarkSel(0);
 }
+let multiSel = false, tapMod = false;
 function onTap(clientX, clientY){
   if (marksMode()){ const [x,y] = toImg(clientX, clientY).map(Math.floor); if (x>=0&&y>=0&&x<S.W&&y<S.H) onMarkTap(x,y); return; }
   const [x,y] = toImg(clientX, clientY).map(Math.floor);
@@ -1177,7 +2133,9 @@ function onTap(clientX, clientY){
   if (mode === "cells"){
     const l = S.labels[i];
     if (!l){ if (S.sel.size){ S.sel.clear(); render(); updateSel(); } return; }
-    S.sel.has(l) ? S.sel.delete(l) : S.sel.add(l);
+    if (multiSel || tapMod) S.sel.has(l) ? S.sel.delete(l) : S.sel.add(l);       // Multi on (or Shift): add / remove
+    else if (S.sel.size===1 && S.sel.has(l)) S.sel.clear();                      // tap the selected cell again to deselect
+    else S.sel = new Set([l]);                                                    // otherwise just this cell
     render(); updateSel();
   } else if (mode === "areas" && areaTool === "fill"){
     let hit = S.black[i] ? i : -1;
@@ -1252,16 +2210,171 @@ function updateSel(){ setTimeout(syncTB,0);
   $("#split2").disabled = $("#split3").disabled = n===0;
   $("#merge").disabled = n===0; $("#clearSel").disabled = n===0; $("#smoothCell").disabled = n===0;
 }
-async function doSplit(k){
-  snapshot();
+/* Split along fixed directions, for "Try another": straight cuts at a chosen angle (2 pieces), or
+   side-by-side strips / pie wedges (3 pieces). Variant 0 is the usual best-fit split. */
+function directedSplit(l, k, variant){
+  const {W,labels} = S, st = S.stats, xs=[], ys=[];
+  for (let y=st.y0[l]; y<=st.y1[l]; y++) for (let x=st.x0[l]; x<=st.x1[l]; x++) if (labels[y*W+x]===l){ xs.push(x); ys.push(y); }
+  const n = xs.length; if (n < k*4) return [l];
+  let mx=0, my=0; for (let i=0;i<n;i++){ mx+=xs[i]; my+=ys[i]; } mx/=n; my/=n;
+  let sxx=0, syy=0, sxy=0; for (let i=0;i<n;i++){ const dx=xs[i]-mx, dy=ys[i]-my; sxx+=dx*dx; syy+=dy*dy; sxy+=dx*dy; }
+  const phi = 0.5*Math.atan2(2*sxy, sxx-syy);          // direction the cell is longest in
+  const spread = th => { const c=Math.cos(th), s=Math.sin(th); let v=0; for (let i=0;i<n;i++){ const p=(xs[i]-mx)*c+(ys[i]-my)*s; v+=p*p; } return Math.sqrt(v/n)+1; };
+  let centers;
+  if (k===2){
+    const th = phi + [Math.PI/4, Math.PI/2, 3*Math.PI/4, 0][(variant-1)%4], s = spread(th);
+    centers = [[mx+Math.cos(th)*s, my+Math.sin(th)*s], [mx-Math.cos(th)*s, my-Math.sin(th)*s]];
+  } else {
+    const opts = [["band",0],["pie",0],["band",Math.PI/2],["pie",Math.PI/3],["band",Math.PI/4],["pie",Math.PI/6]];
+    const [kind, off] = opts[(variant-1)%opts.length], th = phi + off;
+    if (kind==="band"){ const s = spread(th)*1.25; centers = [-1,0,1].map(t => [mx+Math.cos(th)*s*t, my+Math.sin(th)*s*t]); }
+    else centers = [0,1,2].map(j => [mx+Math.cos(th+j*2*Math.PI/3)*10, my+Math.sin(th+j*2*Math.PI/3)*10]);
+  }
+  const newL=[l]; for (let c=1;c<centers.length;c++) newL.push(S.next++);
+  for (let i=0;i<n;i++){ let b=0, bd=1e18; centers.forEach((c,j)=>{ const d=(xs[i]-c[0])**2+(ys[i]-c[1])**2; if (d<bd){ bd=d; b=j; } }); labels[ys[i]*W+xs[i]] = newL[b]; }
+  return newL;
+}
+/* Neck split: cut a cell along the shortest straight chord that still leaves two decent pieces,
+   so cuts land at narrow waists (where a tail joins a bar, say) rather than through the middle of a
+   wide part. Score = chord length / sqrt(smaller piece). rank picks the 2nd, 3rd... best distinct cut.
+   Returns the new labels, or null when no good cut exists. */
+function neckCut(l, box, rank, budget=4000){
+  const {W,labels} = S, [bx0,by0,bx1,by1] = box;
+  let A = 0; for (let y=by0;y<=by1;y++) for (let x=bx0;x<=bx1;x++) if (labels[y*W+x]===l) A++;
+  if (A < 40) return null;
+  // search on a coarse copy (≤ ~5000 px) so many cuts can be tried quickly
+  const f = Math.max(1, Math.sqrt(A/budget)), gw = Math.max(1, Math.ceil((bx1-bx0+1)/f)), gh = Math.max(1, Math.ceil((by1-by0+1)/f));
+  const G = new Uint8Array(gw*gh); let GA = 0;
+  for (let y=0;y<gh;y++) for (let x=0;x<gw;x++){ const X=Math.min(bx1, bx0+Math.floor((x+0.5)*f)), Y=Math.min(by1, by0+Math.floor((y+0.5)*f));
+    if (labels[Y*W+X]===l){ G[y*gw+x]=1; GA++; } }
+  if (GA < 30) return null;
+  const minFrac = 0.08, bar = new Uint8Array(gw*gh), comp = new Int32Array(gw*gh), stack = new Int32Array(gw*gh);
+  const lineCells = (x0,y0,x1,y1) => { const out=[], n=Math.ceil(Math.hypot(x1-x0,y1-y0)*4)+1;
+    for (let k=0;k<=n;k++){ const t=k/n, x=Math.round(x0+(x1-x0)*t-0.5), y=Math.round(y0+(y1-y0)*t-0.5); if (x>=0&&y>=0&&x<gw&&y<gh) out.push(y*gw+x); } return out; };
+  // Flood both sides of the cut at once, one pixel each in turn: the smaller side finishes first, so a
+  // cut that only nicks off a corner is rejected after a few steps. Returns the smaller side's size, or -1.
+  const mark = new Uint8Array(gw*gh), qa = new Int32Array(gw*gh), qb = new Int32Array(gw*gh); let work = 0;
+  const evalCut = (cells, c) => {
+    for (const k of cells) bar[k]=1;
+    const nx=-(c.y1-c.y0), ny=(c.x1-c.x0), nl=Math.hypot(nx,ny)||1, mx=(c.x0+c.x1)/2, my=(c.y0+c.y1)/2;
+    const seed = sgn => { for (let r=1;r<=2.5;r+=0.5){ const x=Math.floor(mx+sgn*nx/nl*r), y=Math.floor(my+sgn*ny/nl*r); if (x>=0&&y>=0&&x<gw&&y<gh){ const k=y*gw+x; if (G[k]&&!bar[k]) return k; } } return -1; };
+    const sa=seed(1), sb=seed(-1); let res=-1;
+    if (sa>=0 && sb>=0 && sa!==sb){
+      const touched=[]; let ha=0, ta=0, hb=0, tb=0; qa[ta++]=sa; mark[sa]=1; qb[tb++]=sb; mark[sb]=2; touched.push(sa,sb);
+      const step = (q, h, t, me) => { const p=q[h], x=p%gw; let met=false;
+        for (const n of [x>0?p-1:-1, x<gw-1?p+1:-1, p>=gw?p-gw:-1, p+gw<gw*gh?p+gw:-1]){ if (n<0||!G[n]||bar[n]) continue;
+          if (mark[n]===0){ mark[n]=me; q[t++]=n; touched.push(n); } else if (mark[n]!==me) met=true; }
+        return [t, met]; };
+      while (true){
+        if (ha===ta){ res = ta; break; }          // side A closed off first
+        if (hb===tb){ res = tb; break; }
+        let m; [ta,m] = step(qa, ha++, ta, 1); if (m) break;
+        [tb,m] = step(qb, hb++, tb, 2); if (m) break;
+      }
+      for (const k of touched) mark[k]=0; work += touched.length;
+    }
+    for (const k of cells) bar[k]=0;
+    return res;
+  };
+  // candidate chords: straight lines at 24 angles, every grid step across; each inside run is a chord
+  const cands = [];
+  for (let ai=0; ai<24; ai++){
+    const th = ai*Math.PI/24, ux=Math.cos(th), uy=Math.sin(th), nx=-uy, ny=ux;
+    let dmin=1e9, dmax=-1e9, tmin=1e9, tmax=-1e9;
+    for (const [x,y] of [[0,0],[gw,0],[0,gh],[gw,gh]]){ const d=x*nx+y*ny, t=x*ux+y*uy; dmin=Math.min(dmin,d); dmax=Math.max(dmax,d); tmin=Math.min(tmin,t); tmax=Math.max(tmax,t); }
+    for (let d=Math.ceil(dmin)+0.5; d<dmax; d+=1){
+      let runStart=null;
+      for (let t=tmin; t<=tmax+0.5; t+=0.5){
+        const x=Math.floor(d*nx+t*ux), y=Math.floor(d*ny+t*uy), inside = x>=0&&y>=0&&x<gw&&y<gh&&G[y*gw+x];
+        if (inside && runStart===null) runStart=t;
+        if (!inside && runStart!==null){ const t0=runStart, t1=t-0.5, len=t1-t0+1;
+          cands.push({len, x0:d*nx+(t0-0.6)*ux, y0:d*ny+(t0-0.6)*uy, x1:d*nx+(t1+0.6)*ux, y1:d*ny+(t1+0.6)*uy, th});
+          runStart=null; }
+      }
+    }
+  }
+  cands.sort((a,b)=>a.len-b.len);
+  const good = [], keep = (rank+1)*4;
+  let tried = 0;
+  for (const c of cands){
+    if (good.length >= keep && c.len/Math.sqrt(GA/2) > good[keep-1].score) break;   // can't beat what we have
+    if (c.len < 1.5) continue;                                                        // grazing an edge, not a cut
+    tried++; if (work > 1.5e6) break;                                                   // enough searching
+    const cells = lineCells(c.x0,c.y0,c.x1,c.y1), small = evalCut(cells, c);
+    if (small < minFrac*GA) continue;
+    const other = GA - small - cells.length; if (other < minFrac*GA) continue;
+    c.score = c.len/Math.sqrt(Math.min(small, other)); c.mx=(c.x0+c.x1)/2; c.my=(c.y0+c.y1)/2;
+    good.push(c); good.sort((a,b)=>a.score-b.score);
+  }
+  // pick the rank-th best cut that's clearly different from the better ones
+  const picked = [], sep = Math.sqrt(GA)*0.25;
+  for (const c of good){ if (picked.every(p => Math.hypot(p.mx-c.mx, p.my-c.my) > sep)) picked.push(c); if (picked.length > rank) break; }
+  const c = picked[rank]; if (!c) return null;
+  // apply at full resolution
+  const X0=bx0+c.x0*f, Y0=by0+c.y0*f, X1=bx0+c.x1*f, Y1=by0+c.y1*f, ux=(X1-X0), uy=(Y1-Y0), L=Math.hypot(ux,uy);
+  const n=Math.ceil(L*3)+1, cut=new Set();
+  for (let k=0;k<=n;k++){ const t=k/n, x=Math.floor(X0+ux*t), y=Math.floor(Y0+uy*t); if (x>=bx0&&y>=by0&&x<=bx1&&y<=by1&&labels[y*W+x]===l) cut.add(y*W+x); }
+  const bw=bx1-bx0+1, bh=by1-by0+1, cmp=new Int32Array(bw*bh), stk=new Int32Array(bw*bh), sz=[0];
+  for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const k=y*bw+x, i=(y+by0)*W+x+bx0; if (labels[i]!==l || cut.has(i) || cmp[k]) continue;
+    const id=sz.length; let cnt=0, sp=0; stk[sp++]=k; cmp[k]=id;
+    while (sp){ const q=stk[--sp], qx=q%bw, qy=(q-qx)/bw; cnt++;
+      for (const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=qx+ox, Y=qy+oy; if (X<0||Y<0||X>=bw||Y>=bh) continue; const kk=Y*bw+X, ii=(Y+by0)*W+X+bx0;
+        if (!cmp[kk] && labels[ii]===l && !cut.has(ii)){ cmp[kk]=id; stk[sp++]=kk; } } }
+    sz.push(cnt); }
+  const ids = sz.map((v,i)=>[v,i]).slice(1).sort((a,b)=>b[0]-a[0]); if (ids.length < 2) return null;
+  const big = ids[0][1], second = ids[1][1], nl = S.next++;
+  // which side of the cut each piece is on
+  const side = (x,y) => ((x+0.5-X0)*uy - (y+0.5-Y0)*ux) >= 0 ? 1 : 0;
+  let sb=0, nb=0; for (let y=0;y<bh;y++) for (let x=0;x<bw;x++) if (cmp[y*bw+x]===big){ sb+=side(x+bx0,y+by0); nb++; }
+  const bigSide = sb*2 >= nb ? 1 : 0;
+  for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const k=y*bw+x, i=(y+by0)*W+x+bx0; if (labels[i]!==l) continue;
+    const id = cmp[k], onBig = id===big || (id!==second && side(x+bx0,y+by0)===bigSide);
+    if (!onBig) labels[i]=nl; }
+  return [l, nl];
+}
+function neckSplit(l, k, rank){
+  const st=S.stats; if (!st.area[l]) return null;
+  const box=[st.x0[l], st.y0[l], st.x1[l], st.y1[l]];
+  const first = neckCut(l, box, rank); if (!first) return null;
+  if (k===2) return first;
+  // three pieces: cut the bigger piece again at its own best neck
+  const W=S.W; let a=0, b=0; for (let y=box[1];y<=box[3];y++) for (let x=box[0];x<=box[2];x++){ const v=S.labels[y*W+x]; if (v===first[0]) a++; else if (v===first[1]) b++; }
+  const bigL = a>=b ? first[0] : first[1], second = neckCut(bigL, box, 0);
+  return second ? [...first, second[1]] : first;
+}
+let lastSplit = null, splitting = false;
+async function doSplit(k, variant=0){
+  const orig = [...S.sel];
+  splitting = true; snapshot(); splitting = false;
   await work("Splitting…", async () => {
-    computeStats(); const rand=rng(S.next*3+k), newSel=new Set();
-    for (const l of S.sel){ for (const nl of kmeansSplit(l,k,rand)) newSel.add(nl); }
-    splitDisconnected(); computeStats();
-    S.sel = new Set([...newSel].filter(l => S.stats.area[l]));
+    computeStats(); const rand=rng(S.next*3+k), newSel=new Set(), firstNew = S.next;
+    for (const l of S.sel){ delete S.marks[l]; const pieces = variant < 3 ? (neckSplit(l,k,variant) || (variant ? directedSplit(l,k,variant) : kmeansSplit(l,k,rand))) : directedSplit(l,k,variant-2);
+      for (const nl of pieces) newSel.add(nl); }
+    splitDisconnected();
+    // tiny bits cut off where a cut crosses a narrow part join the piece next to them
+    const origSet = new Set(orig);
+    mergeCrumbs(l => l >= firstNew || origSet.has(l), true);
+    // select one piece (the biggest) so it's ready for the next step
+    let best = 0; for (let l=1; l<S.stats.area.length; l++) if ((l >= firstNew || origSet.has(l)) && S.stats.area[l] && (!best || S.stats.area[l] > S.stats.area[best])) best = l;
+    S.sel = new Set(best ? [best] : []);
     render(); updateSel();
   });
+  lastSplit = {orig, k, variant, undoLen: S.undo.length};
+  showSplitBar();
 }
+async function retrySplit(){
+  const L = lastSplit;
+  if (!L || S.undo.length !== L.undoLen){ endSplitBar(); return; }
+  const u = S.undo.pop(); restoreState(u);          // back to just before this split ...
+  S.sel = new Set(L.orig);
+  await doSplit(L.k, L.variant + 1);                // ... and split it a different way
+}
+function showSplitBar(){
+  const on = !!(lastSplit && mode==="cells" && cellTool==="cells");
+  $("#splitBar").style.display = on ? "flex" : "none";
+  if (on) $("#splitInfo").textContent = `Split in ${lastSplit.k}`;
+}
+function endSplitBar(){ lastSplit = null; $("#splitBar").style.display = "none"; }
 /* Smooth the outline of each selected cell. Pixels the smoother shape gains come from the white paper
    (the drawing gets a touch more black) or from a neighbouring cell; pixels it gives up go back to
    whichever is next to them, the paper or the neighbour, so no gaps open up. */
@@ -1275,15 +2388,21 @@ async function doSmooth(){
       if (!st.area[l]) continue;
       const pad = rpx*3+2, x0=Math.max(0,st.x0[l]-pad), y0=Math.max(0,st.y0[l]-pad), x1=Math.min(W-1,st.x1[l]+pad), y1=Math.min(H-1,st.y1[l]+pad);
       const bw=x1-x0+1, bh=y1-y0+1, M=new Float32Array(bw*bh);
-      for (let y=0;y<bh;y++) for (let x=0;x<bw;x++) M[y*bw+x] = labels[(y+y0)*W+x+x0]===l ? 1 : 0;
-      const B = boxBlur(M, bw, bh, rpx);
-      let keep = 0; for (let k=0;k<bw*bh;k++) if (B[k] > 0.5) keep++;
+      // Smooth only the cell's edge against the white paper. Neighbouring cells count as solid, so the
+      // outline runs smoothly across a joint instead of being rounded off (and dented) where cells meet.
+      const A = new Float32Array(bw*bh);
+      for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const i=(y+y0)*W+x+x0; M[y*bw+x] = labels[i]===l ? 1 : 0; A[y*bw+x] = black[i] ? 1 : 0; }
+      const B = boxBlur(M, bw, bh, rpx), BA = boxBlur(A, bw, bh, rpx);
+      let keep = 0; for (let k=0;k<bw*bh;k++) if (M[k] && BA[k] > 0.5) keep++;
       if (keep < st.area[l]*0.5){ refused++; continue; }     // too thin to smooth without losing it
       const removed = new Uint8Array(bw*bh), stack = [];
       for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){
-        const k=y*bw+x, i=(y+y0)*W+x+x0, inNew = B[k] > 0.5;
-        if (inNew && labels[i]!==l){ labels[i]=l; if (!black[i]){ black[i]=1; touch[i]=1; } }
-        else if (!inNew && labels[i]===l) removed[k]=1;
+        const k=y*bw+x, i=(y+y0)*W+x+x0;
+        if (!black[i]){
+          // fill a notch in the paper only where this cell is the shape around it
+          if (BA[k] > 0.5 && B[k] > BA[k] - B[k]){ labels[i]=l; black[i]=1; touch[i]=1; }
+        }
+        else if (labels[i]===l && BA[k] <= 0.5) removed[k]=1;   // a bump sticking out into the paper
       }
       // hand each removed pixel to whatever touches it: the paper (0) or a neighbouring cell
       const owner = new Int32Array(bw*bh).fill(-1), q = [];
@@ -1293,8 +2412,46 @@ async function doSmooth(){
       for (let h=0; h<q.length; h++){ const k=q[h], x=k%bw, y=(k-x)/bw;
         for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const xx=x+dx, yy=y+dy; if (xx<0||yy<0||xx>=bw||yy>=bh) continue;
           const kk=yy*bw+xx; if (removed[kk] && owner[kk]<0){ owner[kk]=owner[k]; q.push(kk); } } }
+      const toPaper = [];
       for (let k=0;k<bw*bh;k++){ if (!removed[k] || owner[k]<0) continue; const x=k%bw, y=(k-x)/bw, i=(y+y0)*W+x+x0, v=owner[k];
-        labels[i]=v; if (v===0){ black[i]=0; touch[i]=2; } }
+        if (v===0) toPaper.push(i); else labels[i]=v; }
+      // check each patch that would turn white: if it opens a gap in an outline, it stays part of the cell
+      if (toPaper.length){
+        const tp = new Uint8Array(W*H); for (const i of toPaper) tp[i]=1;
+        const seen = new Uint8Array(W*H);
+        for (const i0 of toPaper){ if (seen[i0]) continue;
+          const patch=[i0]; seen[i0]=1;
+          for (let h=0; h<patch.length; h++){ const i=patch[h], x=i%W;
+            for (const j of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (j>=0 && j<W*H && tp[j] && !seen[j]){ seen[j]=1; patch.push(j); } }
+          // with the patch counted as white, would the white on its two sides join up?  Test by treating the patch as black.
+          if (bridgesWhite(patch, () => false, rpx*1.5)) continue;   // keep it (the patch is still black at this point)
+          for (const i of patch){ labels[i]=0; black[i]=0; touch[i]=2; }
+        }
+      }
+      // Smooth the lines between this cell and its neighbours. These run through solid black, so only
+      // which cell owns each black pixel changes: nothing turns white, so no gaps or dents.
+      {
+        const r2 = Math.max(3, Math.round(0.6/25.4*DPI));
+        const Ml = new Float32Array(bw*bh), Ab = new Float32Array(bw*bh);
+        for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const i=(y+y0)*W+x+x0; Ml[y*bw+x] = labels[i]===l ? 1 : 0; Ab[y*bw+x] = black[i] ? 1 : 0; }
+        const Bl = boxBlur(Ml, bw, bh, r2), Bb = boxBlur(Ab, bw, bh, r2);
+        const give = new Uint8Array(bw*bh);
+        for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){
+          const k=y*bw+x, i=(y+y0)*W+x+x0; if (!black[i] || Bb[k] < 1e-6) continue;
+          const share = Bl[k] / Bb[k];                         // how much of the nearby black is this cell
+          if (labels[i]!==l && labels[i]!==0 && share > 0.5){ labels[i]=l; }
+          else if (labels[i]===l && share < 0.5) give[k]=1;
+        }
+        // pixels this cell gives up go to the neighbouring cell they touch
+        const own = new Int32Array(bw*bh).fill(-1), q2 = [];
+        for (let y=0;y<bh;y++) for (let x=0;x<bw;x++){ const k=y*bw+x; if (!give[k]) continue;
+          for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const xx=x+dx, yy=y+dy; if (xx<0||yy<0||xx>=bw||yy>=bh) continue;
+            const v=labels[(yy+y0)*W+xx+x0]; if (!give[yy*bw+xx] && v && v!==l){ own[k]=v; q2.push(k); break; } } }
+        for (let h=0; h<q2.length; h++){ const k=q2[h], x=k%bw, y=(k-x)/bw;
+          for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const xx=x+dx, yy=y+dy; if (xx<0||yy<0||xx>=bw||yy>=bh) continue;
+            const kk=yy*bw+xx; if (give[kk] && own[kk]<0){ own[kk]=own[k]; q2.push(kk); } } }
+        for (let k=0;k<bw*bh;k++) if (give[k] && own[k]>0){ const x=k%bw, y=(k-x)/bw; labels[(y+y0)*W+x+x0] = own[k]; }
+      }
       box=[Math.min(box[0],x0),Math.min(box[1],y0),Math.max(box[2],x1),Math.max(box[3],y1)];
     }
     if (box[2]>=0){ splitDisconnected(); computeStats(); unifyAreas();
@@ -1308,13 +2465,14 @@ async function doSmooth(){
 async function doMerge(){
   snapshot();
   await work("Merging…", async () => {
+    for (const l of S.sel) delete S.marks[l];   // merged cells get a fresh mark in the automatic spot
     const {W,H,labels}=S, N=W*H; let target;
     if (S.sel.size === 1){
       const a=[...S.sel][0], cnt=new Map();
       for (let i=0;i<N;i++){ if (labels[i]!==a) continue; const x=i%W;
         for (const q of [x>0?i-1:-1, x<W-1?i+1:-1, i-W, i+W]) if (q>=0&&q<N){ const b=labels[q]; if (b && b!==a) cnt.set(b,(cnt.get(b)||0)+1); } }
       if (!cnt.size){ toast("That cell doesn't touch another cell"); S.undo.pop(); updateUndo(); return; }
-      target = [...cnt.entries()].sort((p,q)=>q[1]-p[1])[0][0];
+      target = [...cnt.entries()].sort((p,q)=>q[1]-p[1])[0][0]; delete S.marks[target];
       for (let i=0;i<N;i++) if (labels[i]===a) labels[i]=target;
     } else {
       const ids=[...S.sel]; target=ids[0]; const set=new Set(ids);
@@ -1348,9 +2506,12 @@ function renderAreas(){
 }
 $("#areaList").addEventListener("click", e => {
   const del = e.target.closest("[data-del]");
-  if (del){ e.stopPropagation(); deleteArea(+del.dataset.del); return; }
+  if (del){ e.stopPropagation(); const a=areaById(+del.dataset.del);
+    if (S.hasCells) ask(`Delete “${a.name}”? Its part of the picture goes back to the Whole picture pattern, and its cells are made again. (Undo can bring it back.)`, "Delete").then(ok => { if (ok) deleteArea(a.id); });
+    else deleteArea(a.id);
+    return; }
   const sh = e.target.closest("[data-shuffle]");
-  if (sh){ const a=areaById(+sh.dataset.shuffle); snapshot(); a.seed++; regenArea(a.id); return; }
+  if (sh){ const a=areaById(+sh.dataset.shuffle); confirmAreaRemake(a).then(ok => { if (!ok) return; snapshot(); a.seed++; regenArea(a.id); }); return; }
   const card = e.target.closest(".area");
   if (card && !e.target.closest("select,input")){ S.areaAct=+card.dataset.id; renderAreas(); }
 });
@@ -1358,8 +2519,10 @@ $("#areaList").addEventListener("input", e => {
   const c = e.target.closest("[data-cell]"); if (c) c.nextElementSibling.textContent = (+c.value).toFixed(2);
 });
 $("#areaList").addEventListener("change", e => {
-  const t = e.target.closest("[data-tpl]"); if (t){ const a=areaById(+t.dataset.tpl); snapshot(); a.template=t.value; S.areaAct=a.id; regenArea(a.id); return; }
-  const c = e.target.closest("[data-cell]"); if (c){ const a=areaById(+c.dataset.cell); snapshot(); a.cell=+c.value; S.areaAct=a.id; regenArea(a.id); }
+  const t = e.target.closest("[data-tpl]"); if (t){ const a=areaById(+t.dataset.tpl), v=t.value;
+    confirmAreaRemake(a).then(ok => { if (!ok){ renderAreas(); return; } snapshot(); a.template=v; S.areaAct=a.id; regenArea(a.id); }); return; }
+  const c = e.target.closest("[data-cell]"); if (c){ const a=areaById(+c.dataset.cell), v=+c.value;
+    confirmAreaRemake(a).then(ok => { if (!ok){ renderAreas(); return; } snapshot(); a.cell=v; S.areaAct=a.id; regenArea(a.id); }); }
 });
 async function regenArea(id){ await work("Updating cells…", async () => { genArea(id); splitDisconnected(); computeStats(); S.sel.clear(); render(); renderAreas(); }); }
 function addArea(){
@@ -1369,6 +2532,10 @@ function addArea(){
   S.areaAct = id; renderAreas(); setTool("fill");
 $("#side").scrollTop = 0;
   toast("Tap black shapes or use the brush to add them to "+("Area "+id));
+}
+function confirmAreaRemake(a){
+  if (!S.hasCells) return Promise.resolve(true);
+  return ask(`This makes the cells in “${a.name}” again, so splits, merges, smoothing and moved marks there will be replaced. (Undo can bring them back.)`, "Remake");
 }
 async function deleteArea(id){
   snapshot();
@@ -1388,7 +2555,7 @@ $("#addArea").onclick = addArea;
 function exportSheet(kind){
   // kind: "page" (outlines + dots) or "key" (finished picture)
   const s = EXPORT_SCALE, R = DPI*s, g = S.geo;
-  const trim = $("#trim").checked && (g.pw < 8.5 || g.ph < 11) && $("#paper").value!=="letter" && $("#paper").value!=="a4";
+  const trim = (Math.min(g.pw,g.ph) < 8.5 - 0.01 || Math.max(g.pw,g.ph) < 11 - 0.01) && Math.min(g.pw,g.ph) <= 8.5 && Math.max(g.pw,g.ph) <= 11;   // smaller than letter: print on a letter sheet with cut lines
   const sheetW = trim ? (g.landscape?11:8.5) : g.pw, sheetH = trim ? (g.landscape?8.5:11) : g.ph;
   const c = document.createElement("canvas"); c.width=Math.round(sheetW*R); c.height=Math.round(sheetH*R);
   const x = c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
@@ -1405,11 +2572,26 @@ function exportSheet(kind){
   if (kind!=="key") drawDots(x, s, ox, oy, "#282828");
   x.strokeStyle="#282828"; x.lineWidth=0.009*R; x.strokeRect(ox, oy, S.W*s, S.H*s);
   if (trim){
-    const ex=(c.width-g.pw*R)/2, ey=(c.height-g.ph*R)/2, gap=0.06*R, len=0.22*R;
-    x.strokeStyle="#777"; x.lineWidth=0.006*R; x.beginPath();
-    for (const [px,sx] of [[ex,-1],[ex+g.pw*R,1]]) for (const [py,sy] of [[ey,-1],[ey+g.ph*R,1]]){
-      x.moveTo(px+sx*gap,py); x.lineTo(px+sx*(gap+len),py); x.moveTo(px,py+sy*gap); x.lineTo(px,py+sy*(gap+len)); }
+    // Cut guide for printing on letter paper: a light dashed line right where to cut, plus corner
+    // marks and a note in whichever gap around the page has room (printers can't print right at
+    // the sheet's edge, so marks there would go missing).
+    const ex=(c.width-g.pw*R)/2, ey=(c.height-g.ph*R)/2, pw=g.pw*R, ph=g.ph*R;
+    x.save(); x.strokeStyle="#9a9a9a"; x.lineWidth=0.007*R; x.setLineDash([0.06*R, 0.05*R]);
+    x.strokeRect(ex, ey, pw, ph); x.restore();
+    const safe = 0.18*R, gap = 0.04*R;                                     // keep clear of the unprintable edge
+    x.strokeStyle="#555"; x.lineWidth=0.008*R; x.beginPath();
+    for (const [px,sx] of [[ex,-1],[ex+pw,1]]) for (const [py,sy] of [[ey,-1],[ey+ph,1]]){
+      const lx = Math.min(0.3*R, (sx<0 ? px : c.width-px) - safe - gap), ly = Math.min(0.3*R, (sy<0 ? py : c.height-py) - safe - gap);
+      if (lx > 0.04*R){ x.moveTo(px+sx*gap, py); x.lineTo(px+sx*(gap+lx), py); }
+      if (ly > 0.04*R){ x.moveTo(px, py+sy*gap); x.lineTo(px, py+sy*(gap+ly)); } }
     x.stroke();
+    const k = typeof paperOf==="function" ? paperOf(g) : null;
+    const nm = k ? $(`#paper option[value="${k}"]`).textContent.replace(/\s*\(.*\)/,"") : "";
+    const label = `✂ Cut along the dotted line${nm ? " · " + nm : ""} · ${g.pw} × ${g.ph} in`;
+    x.fillStyle="#777"; x.font = `${Math.round(0.11*R)}px -apple-system, Helvetica, Arial, sans-serif`;
+    const sideGap = ex, vGap = ey;
+    if (vGap >= sideGap){ x.textAlign="center"; x.textBaseline="middle"; x.fillText(label, c.width/2, ey + ph + vGap/2); }
+    else { x.save(); x.translate(ex + pw + sideGap/2, c.height/2); x.rotate(Math.PI/2); x.textAlign="center"; x.textBaseline="middle"; x.fillText(label, 0, 0); x.restore(); }
   }
   return {canvas:c, wIn:sheetW, hIn:sheetH, dpi:R};
 }
@@ -1446,6 +2628,11 @@ async function makePdf(sheet){
 let downloads = null;
 async function doExport(kind){
   if (!S) return;
+  if (!geoMatches()){      // the settings say one paper size but the picture was laid out for another
+    const want = $("#paper").selectedOptions[0].textContent.replace(/\s*\(.*\)/,"");
+    if (await ask(`This picture is still laid out for a different page than ${want}. Resize it for ${want} before printing? Your cells come along.`, "Resize")){ await applyPageSize(); if (!geoMatches()) return; }
+  }
+  const printing = kind==="print"; if (printing) kind = "pdf";
   if (kind!=="key" && kind!=="keypdf" && !(await ensureCells())) return;
   if (!downloads){ toast("Saving files isn't available in this view. Try opening the page on claude.ai.", 4000); return; }
   const base = ((S && S.name) || srcName || "paint-by-number").replace(/\.[^.]+$/,"").replace(/[^\w\- ]+/g,"").trim() || "paint-by-number";
@@ -1458,7 +2645,8 @@ async function doExport(kind){
   });
   if (!file) return;
   if (store && S.dirty && S.pid) saveProject(true);   // auto-save only pictures that already have a name
-  try { await downloads.save({filename:name, data:file}); toast("Saved "+name); }
+  if (printing) toast(/iPhone|iPad|Android/i.test(navigator.userAgent) ? "In the menu that opens, choose Print" : "Open the PDF that downloads and print it at Actual size", 4500);
+  try { await downloads.save({filename:name, data:file}); if (!printing) toast("Saved "+name); }
   catch(e){ if (e && e.code==="declined") return; toast("Couldn't save the file ("+(e&&e.code||"error")+")", 4000); }
 }
 $$("[data-export]").forEach(b => b.addEventListener("click", () => doExport(b.dataset.export)));
@@ -1469,12 +2657,38 @@ $$("[data-export]").forEach(b => b.addEventListener("click", () => doExport(b.da
    pointing at three stored files: the full editing state (compressed),
    the original drawing, and a thumbnail. */
 let store = null;   // {db, assets, uid}
-function markDirty(){ if (!S) return; S.dirty = true; updateSaveBar(); }
+function markDirty(){ if (!S) return; S.dirty = true; S.changeSeq = (S.changeSeq||0) + 1; updateSaveBar(); scheduleAutosave(); }
+/* Autosave: a few seconds after you stop changing things (never mid-stroke or mid-task), and right
+   away when the app goes to the background. A picture that's never been saved gets a name on its
+   own, which you can change under ☰ at any time. */
+let autoTimer = 0, autoBackoff = 0;
+function scheduleAutosave(ms = 3000){ clearTimeout(autoTimer); autoTimer = setTimeout(autosave, Math.max(ms, autoBackoff)); }
+function autoName(){
+  const typed = $("#projName").value.trim();
+  const generic = /^(img|image|dsc|photo|pxl|screenshot)?[_\- ]?[0-9a-f\-_ ]{3,}$|^[0-9a-f]{6,}[-_ ]?(image|img)?$|^untitled picture$|^chatgpt image/i;
+  if (typed && !generic.test(typed)) return typed;
+  const d = new Date();
+  return "Picture " + d.toLocaleDateString(undefined, {month:"short", day:"numeric"}) + ", " + d.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
+}
+async function autosave(now){
+  if (!S || !store || !S.dirty) return;
+  const busyNow = $("#busy").style.display==="block" || touchG || (gesture && gesture.type!=="tap") || splitting || S.saving || cropUI;
+  if (busyNow && !now){ scheduleAutosave(1500); return; }
+  const first = !S.pid;
+  if (first && !S.edited && !S.hasCells) return;        // just looking at a new image: don't save it yet
+  if (first){ const nm = autoName(); S.name = nm; $("#projName").value = nm; }
+  const ok = await saveProject(true, first, true);
+  if (ok){ autoBackoff = 0; track("autosave"); if (first) toast(`Saved as “${S.name}”. Rename it under ☰.`, 3500); }
+  else { autoBackoff = Math.min(120000, (autoBackoff || 5000) * 2); scheduleAutosave(); }
+}
+addEventListener("pagehide", () => autosave(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState==="hidden") autosave(true); });
 function updateSaveBar(){
-  const bar=$("#saveBar"); if (!S || !store){ bar.style.display="none"; return; }
+  const bar=$("#saveBar"); document.body.classList.toggle("canSave", !!(S && store));
+  if (!S || !store){ bar.style.display="none"; return; }
   bar.style.display="flex";
   $("#saveBtn").classList.toggle("dirty", !!S.dirty);
-  $("#saveBtn").textContent = S.saving ? "Saving…" : "Save";
+  $("#saveBtn").textContent = S.saving ? "Saving…" : S.dirty ? "Save" : "Saved ✓";
   $("#saveState").textContent = S.saving ? "" : S.dirty ? (S.pid ? "Unsaved changes" : "Not saved yet") : "Saved";
 }
 function ask(msg, yes="OK"){ return new Promise(res => { $("#dlgMsg").textContent=msg; $("#dlgYes").textContent=yes; $("#dlg").style.display="flex";
@@ -1485,7 +2699,7 @@ function unb64(str){ const s=atob(str), u=new Uint8Array(s.length); for (let i=0
 async function inflate(u8){ const st = new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate")); return new Uint8Array(await new Response(st).arrayBuffer()); }
 const blobUrl = id => "/_blob/" + id;
 async function fetchAsset(id){ const r = await fetch(blobUrl(id)); if (!r.ok) throw new Error("file missing ("+r.status+")"); return r; }
-function settingsNow(){ return {paper:$("#paper").value, margin:+$("#margin").value, trim:$("#trim").checked, defTpl:$("#defTpl").value, defCell:+$("#defCell").value}; }
+function settingsNow(){ return {paper:$("#paper").value, margin:+$("#margin").value, trim:$("#trim").checked, defTpl:$("#defTpl").value, defCell:+$("#defCell").value, paperChosen: !!(S && S.paperChosen)}; }
 function applySettings(st){ if (!st) return;
   $("#paper").value=st.paper; $("#margin").value=st.margin; $("#trim").checked=st.trim;
   $("#defCell").value=st.defCell; $("#defCell").dispatchEvent(new Event("input"));
@@ -1503,7 +2717,9 @@ async function srcBlobForUpload(){
   const c=document.createElement("canvas"); c.width=srcImg.naturalWidth; c.height=srcImg.naturalHeight; c.getContext("2d").drawImage(srcImg,0,0);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
-function askName(current){
+function askName(current, title, hint){
+  $("#nameTitle").textContent = title || "Name this picture";
+  $("#nameHint").textContent = hint || "It’s how you’ll find it later under Your pictures.";
   return new Promise(res => {
     const wrap=$("#nameDlg"), inp=$("#nameInput"), form=$("#nameForm");
     // camera-style file names make poor picture names, so start those blank
@@ -1515,13 +2731,34 @@ function askName(current){
     $("#nameNo").onclick = () => done(null);
   });
 }
-async function saveProject(quiet){
-  if (!S || !store || S.saving) return;
-  if (!S.pid){                                   // first save: ask for a name
+/* Save as a new version: the picture as it is now becomes a separate saved picture, and the one you
+   opened stays as it was at its last save. You carry on editing the new version. */
+function nextVersionName(name){
+  const base = (name||"Untitled picture").replace(/\s+v(\d+)$/i, ""), m = (name||"").match(/\s+v(\d+)$/i);
+  const taken = new Set(projCache.map(p => (p.name||"").toLowerCase()));
+  let v = m ? +m[1] + 1 : 2; while (taken.has((base+" v"+v).toLowerCase())) v++;
+  return base + " v" + v;
+}
+async function saveAsNew(){
+  if (!S) return; if (!store){ toast("Saving isn’t available here"); return; }
+  if (S.saving) return;
+  const nm = await askName(nextVersionName(S.name || $("#projName").value.trim()), "Save as a new version",
+    S.pid ? "The picture you opened stays as it was when you last saved it." : "It’s how you’ll find it later under Your pictures.");
+  if (nm === null) return;
+  // a fresh record with its own copy of the source drawing, so deleting one version never breaks another
+  Object.assign(S, {pid:null, dataAsset:null, thumbAsset:null, srcAsset:null, created:null, name:nm});
+  $("#projName").value = nm; track("saveAsNew");
+  await saveProject(false, true);
+}
+async function saveProject(quiet, named, silentErr){
+  if (!S || !store || S.saving) return false;
+  if (!S.pid && !named){                                   // first save: ask for a name
     const nm = await askName($("#projName").value.trim() || S.name);
-    if (nm === null) return;
+    if (nm === null) return false;
     $("#projName").value = nm; S.name = nm;
   }
+  clearTimeout(autoTimer);
+  const changeAtStart = S.changeSeq = (S.changeSeq||0);
   S.saving = true; updateSaveBar();
   const old = {data:S.dataAsset, thumb:S.thumbAsset};
   try {
@@ -1539,15 +2776,20 @@ async function saveProject(quiet){
     await store.db.collection("data/users/"+store.uid).doc(S.pid).set({
       kind:"pbn-picture", name:S.name, created:S.created||now, updated:now,
       dataAsset:up.id, srcAsset:S.srcAsset, thumbAsset:th.id, cells:countCells(), srcName:srcName||"" });
-    S.created = S.created || now; S.dataAsset = up.id; S.thumbAsset = th.id; S.dirty = false;
+    S.created = S.created || now; S.dataAsset = up.id; S.thumbAsset = th.id;
+    S.dirty = (S.changeSeq||0) !== changeAtStart;      // changes made while this save was running still need saving
     // the earlier copy of this picture's data is replaced by this save
     for (const id of [old.data, old.thumb]) if (id) store.assets.delete(id).catch(()=>{});
     if (!quiet) toast("Saved “"+S.name+"”");
     loadProjects();
+    if (S.dirty) scheduleAutosave();
+    return true;
   } catch(e){
     console.error(e);
     const code = e && e.code;
-    toast(code==="quota_or_state"||code==="quota_exceeded" ? "Storage is full. Delete an old picture and try again." : "Couldn't save ("+(code||e.message)+"). Try again in a moment.", 5000);
+    const full = code==="quota_or_state"||code==="quota_exceeded";
+    if (!silentErr || full) toast(full ? "Storage is full. Delete an old picture and try again." : "Couldn't save ("+(code||e.message)+"). Try again in a moment.", 5000);
+    return false;
   } finally { if (S){ S.saving=false; updateSaveBar(); } }
 }
 let projCache = [];
@@ -1587,7 +2829,7 @@ $("#projList").addEventListener("click", async e => {
   if (del){ e.stopPropagation(); const p=projCache.find(q=>q.id===del.dataset.del); if (p && await ask(`Delete “${p.name}”? This can’t be undone.`, "Delete")) deleteProject(p); return; }
   const card = e.target.closest(".proj"); if (!card) return;
   const p = projCache.find(q=>q.id===card.dataset.id); if (!p) return;
-  if (S && S.dirty && S.pid!==p.id && !(await ask("Open another picture? Unsaved changes to the current one will be lost.", "Open"))) return;
+  if (S && S.dirty && !(await ask(S.pid===p.id ? "Go back to the last saved version of this picture? Your unsaved changes will be lost." : "Open another picture? Unsaved changes to the current one will be lost.", S.pid===p.id ? "Go back" : "Open"))) return;
   openProject(p);
 });
 async function openProject(p){
@@ -1596,8 +2838,10 @@ async function openProject(p){
     const raw = await inflate(unb64(data.bits)), n = data.W*data.H;
     const img = new Image(); const srcB = await (await fetchAsset(p.srcAsset)).blob();
     await new Promise((res,rej)=>{ img.onload=res; img.onerror=()=>rej(new Error("couldn’t read the drawing")); img.src=URL.createObjectURL(srcB); });
-    srcImg = img; srcName = p.srcName || p.name; srcFile = null;
+    srcImg = img; srcName = p.srcName || p.name; srcFile = null; srcCrop = data.geo && data.geo.crop || null;
     applySettings(data.settings);
+    // show the paper the picture is really laid out for (the setting could have been changed without applying)
+    if (data.geo){ const k = paperOf(data.geo); if (k) $("#paper").value = k; }
     const v2 = data.v >= 2;
     const {gray, srcPx} = buildGray(data.geo);
     S = {srcFile:null, srcAsset:p.srcAsset, dataAsset:p.dataAsset, thumbAsset:p.thumbAsset, pid:p.id, name:p.name, created:p.created,
@@ -1607,14 +2851,24 @@ async function openProject(p){
          touch: v2 ? raw.slice(n*6, n*7) : new Uint8Array(n),
          hasCells: v2 ? !!data.hasCells : true, cellsStale: v2 ? !!data.cellsStale : false,
          sel:new Set(), undo:[], areaAct:0, stats:null, dirty:false,
-         marks: data.marks || {}, markStyle: data.markStyle || "x"};
+         marks: data.marks || {}, markStyle: data.markStyle || "x", paperChosen: !!(data.settings && data.settings.paperChosen)};
     // the slider result is rebuilt for later adjustments; the saved drawing stays exactly as it was
     const saved = S.black; computeBase(); S.black = saved;
-    $("#projName").value = p.name; $("#fileInfo").textContent = `Opened “${p.name}”`; $("#build").disabled=false;
+    $("#projName").value = p.name; $("#fileInfo").textContent = `Opened “${p.name}”`;
     showParams(S.params); computeStats(); setupCanvas(); fit(); enableTabs(); updateStale();
     $$("#markStyle button").forEach(x=>x.classList.toggle("on", x.dataset.v===S.markStyle));
-    setMode(S.hasCells ? "cells" : "drawing"); updateSel(); updateUndo(); updateSaveBar(); renderProjects();
+    setMode("drawing"); updateSel(); updateUndo(); updateSaveBar(); renderProjects();
   });
+  // pictures from before Executive became the default get switched over (cells kept), unless a
+  // paper size was picked for them on purpose
+  if (S && S.geo && !S.paperChosen && paperOf(S.geo) !== "executive"){
+    $("#paper").value = "executive"; await applyPageSize(true); S.paperChosen = false;
+    toast("Switched this picture to Executive size. Your cells and marks came along.", 4000);
+  } else if (S && S.geo && !geoMatches()){
+    // laid out before every page filled the paper: make it fill, like all the others
+    await applyPageSize(true);
+    toast("Fitted to fill the page. Your cells and marks came along. To choose which part is kept, use More → Keep top / middle / bottom.", 5000);
+  }
 }
 async function deleteProject(p){
   try {
@@ -1625,19 +2879,41 @@ async function deleteProject(p){
   } catch(e){ toast("Couldn't delete it ("+(e.code||e.message)+")", 4000); }
 }
 $("#saveBtn").onclick = () => saveProject(false);
+$$(".saveNew").forEach(b => b.onclick = () => { closeSheet(); saveAsNew(); });
 $("#projName").addEventListener("change", () => { if (S){ S.name=$("#projName").value.trim()||S.name; markDirty(); } });
-window.addEventListener("beforeunload", e => { if (S && S.dirty && store){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload", e => { if (S && S.dirty){ e.preventDefault(); e.returnValue=""; } });
 
 /* ---------------- gap finder ----------------
    Closing the drawing (grow black, then shrink it back) fills every white spot narrower than the
    chosen size. Most of those spots are just inside corners. A spot counts as a gap only when filling
    it separates the white on either side of it, i.e. it closes an outline. */
 let gaps = null, gapIdx = 0, gapMm = 1.5;
+/* Would these pixels, if black, separate the white on either side of them? (They close off an outline.) */
+function bridgesWhite(pix, inSet, r){
+  const {W,H,black} = S; let x0=1e9,y0=1e9,x1=-1,y1=-1;
+  for (const i of pix){ const x=i%W, y=(i-x)/W; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  const pad=Math.ceil(r)+3, minSide=Math.max(6, r*r*0.4);
+  const wx0=Math.max(0,x0-pad), wy0=Math.max(0,y0-pad), wx1=Math.min(W-1,x1+pad), wy1=Math.min(H-1,y1+pad);
+  const ww=wx1-wx0+1, wh=wy1-wy0+1, L=new Int32Array(ww*wh), sz=[0], stack=[];
+  const isWhite = i => !black[i] && !inSet(i);
+  for (let k=0;k<ww*wh;k++){
+    if (L[k]) continue; const kx=k%ww, ky=(k-kx)/ww; if (!isWhite((ky+wy0)*W+kx+wx0)) continue;
+    const id=sz.length; sz.push(0); L[k]=id; stack.push(k);
+    while (stack.length){ const q=stack.pop(), qx=q%ww, qy=(q-qx)/ww; sz[id]++;
+      for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=qx+dx, ny=qy+dy; if (nx<0||ny<0||nx>=ww||ny>=wh) continue;
+        const nk=ny*ww+nx; if (!L[nk] && isWhite((ny+wy0)*W+nx+wx0)){ L[nk]=id; stack.push(nk); } } }
+  }
+  const touching=new Set();
+  for (const i of pix){ const x=i%W-wx0, y=(i-i%W)/W-wy0;
+    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy; if (nx<0||ny<0||nx>=ww||ny>=wh) continue;
+      const id=L[ny*ww+nx]; if (id && sz[id]>=minSide) touching.add(id); } }
+  return touching.size >= 2;
+}
 function findGaps(maxMm){
   const {W,H,black,touch} = S, r = Math.max(1.5, maxMm/25.4*DPI/2);
   const closed = erode(dilate(black, W, H, r), W, H, r);
   const diff = new Uint8Array(W*H);
-  for (let i=0;i<W*H;i++) diff[i] = closed[i] && !black[i] && touch[i]!==2 ? 1 : 0;   // never undo a deliberate white touch-up
+  for (let i=0;i<W*H;i++) diff[i] = closed[i] && !black[i] ? 1 : 0;
   const {lab, n, sizes} = components(diff, W, H);
   const x0=new Int32Array(n+1).fill(1e9), y0=new Int32Array(n+1).fill(1e9), x1=new Int32Array(n+1).fill(-1), y1=new Int32Array(n+1).fill(-1);
   for (let i=0;i<W*H;i++){ const c=lab[i]; if (!c) continue; const x=i%W, y=(i-x)/W;
@@ -1664,6 +2940,23 @@ function findGaps(maxMm){
         const id=L[ny*ww+nx]; if (id && sz[id]>=minSide) touching.add(id); } }
     if (touching.size < 2) continue;
     out.push({pix:Int32Array.from(pix), cx:sx/pix.length, cy:sy/pix.length, rad:Math.max(x1[c]-x0[c], y1[c]-y0[c])/2 + r});
+  }
+  // Whole-picture check: fill every candidate at once, then keep only the spots whose two sides are
+  // still separate white regions. White that joins up elsewhere (like the spaces between letters,
+  // which connect around the ends of a word) isn't enclosed, so it isn't a gap.
+  if (out.length){
+    const wh = new Uint8Array(W*H); for (let i=0;i<W*H;i++) wh[i] = black[i] ? 0 : 1;
+    for (const g of out) for (const p of g.pix) wh[p] = 0;
+    const comp = components(wh, W, H), minReg = Math.max(30, r*r*2);
+    const keep = out.filter(g => {
+      const seen = new Set();
+      for (const p of g.pix){ const x=p%W;
+        for (const q of [x>0?p-1:-1, x<W-1?p+1:-1, p-W, p+W]){
+          if (q<0 || q>=W*H || !wh[q]) continue; const c = comp.lab[q];
+          if (c && comp.sizes[c] >= minReg) seen.add(c); } }
+      return seen.size >= 2;
+    });
+    out.length = 0; out.push(...keep);
   }
   out.sort((a,b) => (Math.round(a.cy/150)-Math.round(b.cy/150)) || (a.cx-b.cx));   // read order: top to bottom, left to right
   return out;
@@ -1694,7 +2987,10 @@ async function startGaps(){
   let found = [];
   await work("Looking for gaps…", async () => { found = findGaps(gapMm); });
   if (!found.length){ gaps = null; showGapBar(); render(); toast(`No gaps up to ${gapMm} mm found. You can choose a bigger size in More.`, 3500); return; }
-  closeSheet(); gaps = found; goGap(0);
+  closeSheet(); gaps = found;
+  const r = vp.getBoundingClientRect(), [mx, my] = toImg(r.left + r.width/2, r.top + r.height/2);
+  let best = 0, bd = 1e18; found.forEach((g,k) => { const d=(g.cx-mx)**2+(g.cy-my)**2; if (d<bd){ bd=d; best=k; } });
+  goGap(best);
   toast(found.length===1 ? "Found 1 gap" : `Found ${found.length} gaps`);
 }
 function fillGaps(list){
@@ -1719,14 +3015,16 @@ $("#findGaps").onclick = startGaps;
 $("#tbGaps").onclick = () => gaps ? endGaps() : startGaps();
 
 /* ---------------- bottom toolbar & options sheet ---------------- */
-const SHEET_TITLES = {setup:"Setup", drawing:"Drawing options", cells:"Cell options", areas:"Areas", preview:"Preview & save"};
-function openSheet(){ $("#sheetTitle").textContent = SHEET_TITLES[mode]||"Options"; $("#side").classList.add("open"); $("#scrim").classList.add("on"); $("#side").scrollTop = 0; }
+const SHEET_TITLES = {setup:"Pictures & page", drawing:"Drawing options", cells:"Cell options", areas:"Areas", preview:"Preview & save"};
+function openSheet(){ if (typeof syncStyleUI==="function") syncStyleUI(); $("#sheetTitle").textContent = SHEET_TITLES[mode]||"Options"; $("#side").classList.add("open"); $("#scrim").classList.add("on"); $("#side").scrollTop = 0; }
 function closeSheet(){ $("#side").classList.remove("open"); $("#scrim").classList.remove("on"); }
 $("#sheetClose").onclick = closeSheet;
+const setHdr = () => document.documentElement.style.setProperty("--hdr", document.querySelector("header").offsetHeight + "px");
+setHdr(); window.addEventListener("resize", setHdr);
 $("#scrim").onclick = () => { if (S || mode!=="setup") closeSheet(); };
 $$(".tbMore").forEach(b => b.onclick = openSheet);
 $$(".tbUndo").forEach(b => b.onclick = () => undo());
-function syncTB(){
+function syncTB(){ updateSizeChip();
   try {
     $$("#tb .tbg").forEach(g => g.style.display = g.dataset.for===mode ? "flex" : "none");
     const canUndo = !!(S && S.undo.length); $$(".tbUndo").forEach(b => b.disabled = !canUndo);
@@ -1734,19 +3032,28 @@ function syncTB(){
     $$("#tbDraw button").forEach(b => b.classList.toggle("on", b.dataset.t===drawTool));
     $$("#tbStroke button").forEach(b => b.classList.toggle("on", b.dataset.v===strokeMode));
     const painting = drawTool==="black" || drawTool==="white";
-    $("#tbStroke").style.visibility = painting ? "visible" : "hidden";
-    $("#tbSize").style.display = drawTool==="move" ? "none" : "flex";
+    $("#tbStroke").style.display = painting ? "flex" : "none";
+    $("#tbSize").style.display = drawTool==="move" || drawTool==="straighten" ? "none" : "flex";
     $("#tbSizeV").textContent = fmtMm(dSizeMm);
-    $("#tbGaps").classList.toggle("primary", !!gaps);
-    $("#tbDrawInfo").textContent = drawTool==="move" ? "Drag to move, pinch to zoom" : drawTool==="clear" ? "Erasing touch-ups" : "";
+    $("#tbGaps").classList.toggle("on", !!gaps);
+    $("#tbHard").style.display = drawTool==="bold" || hardOn ? "block" : "none";
+    $("#tbHard").classList.toggle("on", hardOn); $("#tbHard").setAttribute("aria-pressed", hardOn);
+    $("#tbHardFix").style.display = drawTool==="bold" && hardOn && hardCount ? "block" : "none";
+    if (hardOn) $("#tbHard").textContent = drawTool==="bold" ? (hardCount ? `⚠ ${hardCount} spot${hardCount>1?"s":""}` : "⚠ None") : `⚠ ${hardCount}`;
+    else $("#tbHard").textContent = "⚠ Hard spots";
+    $("#tbDrawInfo").textContent = drawTool==="move" ? "Drag to move, pinch to zoom" : drawTool==="clear" ? "Erasing touch-ups" : drawTool==="straighten" ? "Drag along a bumpy edge" : drawTool==="bold" ? (hardOn ? "" : "Paint to thicken · tap a line to remove it") : "";
     // cells
     $$("#tbCellTool button").forEach(b => b.classList.toggle("on", b.dataset.t===cellTool));
     const n = S ? S.sel.size : 0, marks = cellTool==="marks";
-    $("#tbCellActs").style.display = marks ? "none" : "flex";
+    $("#tbCellActs").style.display = marks ? "none" : "contents";
     $("#tbMarkHint").style.display = marks ? "block" : "none";
-    for (const id of ["tbSplit2","tbSplit3","tbSmooth","tbDesel"]) $("#"+id).disabled = n===0;
+    const many = n >= 2;   // several cells selected: Merge is the only action that applies
+    for (const id of ["tbSplit2","tbSplit3","tbSmooth"]) $("#"+id).disabled = n===0 || many;
+    $("#tbMerge").disabled = n===0; $("#tbDesel").disabled = n===0;
     $("#tbDesel").style.display = marks ? "none" : "block";
-    $("#tbSelInfo").textContent = marks ? "" : n ? `${n} cell${n>1?"s":""} selected` : (S && S.hasCells ? countCells()+" cells · tap to select" : "");
+    $("#tbMulti").style.display = marks ? "none" : "block";
+    $("#tbMulti").classList.toggle("primary", multiSel); $("#tbMulti").setAttribute("aria-pressed", multiSel);
+    $("#tbSelInfo").textContent = marks ? "" : n ? `${n} cell${n>1?"s":""} selected` : (S && S.hasCells ? countCells()+" cells · hold to preview" : "");
     // areas
     $$("#tbArea button").forEach(b => b.classList.toggle("on", b.dataset.t===areaTool));
     const a = S ? areaById(S.areaAct) : null;
@@ -1754,23 +3061,58 @@ function syncTB(){
   } catch(e) {}
 }
 $("#tbChoose").onclick = () => $("#file").click();
-$("#tbDraw").addEventListener("click", e => { const b=e.target.closest("button"); if (b) $(`#drawTool [data-t=${b.dataset.t}]`).click(); });
+$("#tbDraw").addEventListener("click", e => { const b=e.target.closest("button[data-t]"); if (b) $(`#drawTool [data-t=${b.dataset.t}]`).click(); });
+$("#tbHard").onclick = () => toggleHard();
+$("#tbHardFix").onclick = () => fixAllHard();
+$("#picBtn").onclick = () => { if (mode==="setup") { $("#side").classList.contains("open") ? (S && closeSheet()) : openSheet(); } else setMode("setup"); };
+$("#tbAreaDone").onclick = () => goMode("cells");
+$("#goAreas").onclick = () => { closeSheet(); goMode("areas"); };
 $("#tbStroke").addEventListener("click", e => { const b=e.target.closest("button"); if (b) $(`#strokeMode [data-v=${b.dataset.v}]`).click(); });
 $("#tbSizeDn").onclick = () => $("#bsDown").click();
 $("#tbSizeUp").onclick = () => $("#bsUp").click();
-$("#tbCellTool").addEventListener("click", e => { const b=e.target.closest("button"); if (b) $(`#cellTool [data-t=${b.dataset.t}]`).click(); });
+$("#tbCellTool").addEventListener("click", e => { const b=e.target.closest("button[data-t]"); if (b) $(`#cellTool [data-t=${b.dataset.t}]`).click(); });
 $("#tbSplit2").onclick = () => $("#split2").click();
 $("#tbSplit3").onclick = () => $("#split3").click();
 $("#tbSmooth").onclick = () => $("#smoothCell").click();
+$("#tbMerge").onclick = () => $("#merge").click();
+$("#splitAgain").onclick = retrySplit;
+/* ---- cell shapes for the whole picture ---- */
+const CELL_SIZES = [0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.7,0.8,0.9,1.0,1.2];
+let stTpl = "simple", stCell = 0.55;
+function syncStyleUI(){
+  if (S){ stTpl = S.areas[0].template; stCell = S.areas[0].cell; }
+  $$("#styleTiles button").forEach(b => b.classList.toggle("on", b.dataset.v===stTpl));
+  $("#stSizeV").textContent = stCell.toFixed(2).replace(/0$/,"") + "″";
+  $("#stAreasRow").style.display = S && S.areas.length>1 ? "flex" : "none";
+}
+$("#styleTiles").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; stTpl=b.dataset.v; $$("#styleTiles button").forEach(x=>x.classList.toggle("on",x===b)); });
+const stStep = d => { let i = CELL_SIZES.findIndex(v => v >= stCell-1e-9); if (i<0) i=CELL_SIZES.length-1; stCell = CELL_SIZES[Math.max(0,Math.min(CELL_SIZES.length-1,i+d))]; $("#stSizeV").textContent = stCell.toFixed(2).replace(/0$/,"")+"″"; };
+$("#stSizeDn").onclick = () => stStep(-1);
+$("#stSizeUp").onclick = () => stStep(1);
+$("#stApply").onclick = async () => {
+  if (!S) return;
+  const also = S.areas.length>1 && $("#stAreas").checked;
+  if (S.hasCells && !(await ask(`Remake all the cells as ${TEMPLATES[stTpl].toLowerCase()}? Your splits, merges, smoothing and moved marks will be replaced. (Undo can bring them back.)`, "Remake"))) return;
+  snapshot();
+  $("#defTpl").value = stTpl; $("#defCell").value = stCell; $("#defCellV").textContent = stCell.toFixed(2);
+  if (also) for (const a of S.areas){ a.template = stTpl; a.cell = stCell; }
+  await work("Cutting cells…", async () => { makeCellsNow(); renderAreas(); });
+  closeSheet(); setMode("cells");
+  toast(`Cells remade: ${TEMPLATES[stTpl]}`);
+};
+$("#splitOk").onclick = endSplitBar;
 $("#tbDesel").onclick = () => $("#clearSel").click();
-$("#tbArea").addEventListener("click", e => { const b=e.target.closest("button"); if (b) $(`#areaTool [data-t=${b.dataset.t}]`).click(); });
+$("#tbMulti").onclick = () => { multiSel = !multiSel; syncTB(); toast(multiSel ? "Multi-select on: tap cells to add or remove them" : "Multi-select off"); };
+$("#tbArea").addEventListener("click", e => { const b=e.target.closest("button[data-t]"); if (b) $(`#areaTool [data-t=${b.dataset.t}]`).click(); });
 $("#tbPdf").onclick = () => doExport("pdf");
+$("#tbPrint").onclick = () => doExport("print");
 $("#tbKey").onclick = () => doExport("key");
 document.addEventListener("click", () => setTimeout(syncTB, 0), true);
 
 /* ---------------- modes & setup wiring ---------------- */
-function setMode(m){
+function setMode(m){ if (typeof cropUI!=="undefined" && cropUI && m!=="drawing") endCrop();
   if (typeof endGaps==="function") endGaps();
+  if (typeof endSplitBar==="function") endSplitBar();
   mode = m; if (typeof endLastLine==="function") endLastLine(); markSel = 0; $("#markBar").style.display="none";
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.mode===m));
   $$("section.pane").forEach(p => p.classList.toggle("on", p.dataset.pane===m));
@@ -1785,7 +3127,7 @@ async function goMode(m){
 }
 $("#tabs").addEventListener("click", e => { const b=e.target.closest("button"); if (b && !b.disabled) goMode(b.dataset.mode); });
 $("#sheetHandle").onclick = () => $("#side").classList.toggle("collapsed");
-$("#defTpl").innerHTML = tplOptions("organic");
+$("#defTpl").innerHTML = tplOptions("simple");
 for (const [id,fmt] of [["defCell",v=>(+v).toFixed(2)],["brush",v=>(+v).toFixed(2)]]){
   $("#"+id).addEventListener("input", e => $("#"+id+"V").textContent = fmt(e.target.value));
 }
@@ -1795,17 +3137,52 @@ vp.addEventListener("drop", e => { e.preventDefault(); const f=e.dataTransfer.fi
 function loadFile(f){
   const url = URL.createObjectURL(f), im = new Image();
   im.onload = async () => {
-    if (S && S.dirty && store && !(await ask("Start a new picture? Unsaved changes to the current one will be lost.", "Start new"))) return;
-    srcImg = im; srcName = f.name; srcFile = f; S = null; $("#projName").value = f.name.replace(/\.[^.]+$/,"");
-    $("#fileInfo").textContent = `${f.name} · ${im.naturalWidth}×${im.naturalHeight}px`; $("#build").disabled=false; renderProjects(); newPicture(); };
+    if (S && S.dirty && !(await ask("Start a new picture? Unsaved changes to the current one will be lost.", "Start new"))) return;
+    srcImg = im; srcName = f.name; srcFile = f; srcCrop = null; S = null; $("#projName").value = f.name.replace(/\.[^.]+$/,"");
+    $("#fileInfo").textContent = `${f.name} · ${im.naturalWidth}×${im.naturalHeight}px`; renderProjects(); newPicture(); };
   im.onerror = () => toast("Couldn't read that image");
   im.src = url;
 }
-$("#build").onclick = applyPageSize;
+/* Paper and margin take effect straight away (they used to need an "Apply" tap, which was easy to
+   miss: the page then still printed at the old size). */
+const paperOf = g => { for (const [k,[a,b]] of Object.entries(PAPERS)) if (Math.abs(Math.min(a,b)-Math.min(g.pw,g.ph))<0.01 && Math.abs(Math.max(a,b)-Math.max(g.pw,g.ph))<0.01) return k; return null; };
+const geoMatches = () => { if (!S || !S.geo) return true; const g=pageGeometry(), h=S.geo;
+  const sameCrop = !h.crop ? false : Math.abs(g.crop.x-h.crop.x)<1.5 && Math.abs(g.crop.y-h.crop.y)<1.5 && Math.abs(g.crop.w-h.crop.w)<1.5 && Math.abs(g.crop.h-h.crop.h)<1.5;
+  return sameCrop && Math.abs(g.pw-h.pw)<0.01 && Math.abs(g.ph-h.ph)<0.01 && Math.abs(g.dw-h.dw)<0.02 && Math.abs(g.dh-h.dh)<0.02; };
+let pageBefore = null;
+for (const id of ["#paper","#margin"]){
+  $(id).addEventListener("focus", () => { pageBefore = {paper:$("#paper").value, margin:$("#margin").value}; });
+  $(id).addEventListener("change", async () => {
+    if (!S || geoMatches()){ updatePageInfo(); return; }
+    const was = pageBefore; if (S) S.paperChosen = true; await applyPageSize();
+    if (!geoMatches() && was){ $("#paper").value = was.paper; $("#margin").value = was.margin; }   // they said no: put it back
+    updatePageInfo(); track("paper", $("#paper").value);
+  });
+}
+function pageText(){
+  if (!S || !S.geo) return "";
+  const g = S.geo, k = paperOf(g), nm = k ? $(`#paper option[value="${k}"]`).textContent.replace(/\s*\(.*\)/,"") : `${g.pw} × ${g.ph} in`;
+  const trim = (Math.min(g.pw,g.ph) < 8.5 - 0.01 || Math.max(g.pw,g.ph) < 11 - 0.01) && Math.min(g.pw,g.ph) <= 8.5 && Math.max(g.pw,g.ph) <= 11;
+  const r = v => Math.round(v*10)/10;
+  return `${nm} page${g.landscape ? " (sideways)" : ""} · picture ${r(g.dw)} × ${r(g.dh)} in` + (trim ? " · prints on letter paper with cut lines" : "");
+}
+function updatePageInfo(){
+  const t = pageText(); if ($("#pageNow")) $("#pageNow").textContent = t ? "Now: " + t : "";
+  $$(".pageNowX").forEach(e => e.textContent = t);
+  const k = S && S.geo ? paperOf(S.geo) : $("#paper").value; $$(".paperPick button").forEach(b => b.classList.toggle("on", b.dataset.p===k));
+  if ($("#pvInfo")) $("#pvInfo").textContent = t || "How the page looks once it's all colored in.";
+}
+$("#trim").addEventListener("change", updatePageInfo);
+for (const id of ["#paper","#margin"]) $(id).addEventListener("change", () => { try { buildPrompt(); } catch(_){} });
+document.addEventListener("click", e => { const b = e.target.closest(".paperPick button"); if (!b || !S) return;
+  if ($("#paper").value === b.dataset.p) return;
+  pageBefore = {paper:$("#paper").value, margin:$("#margin").value};
+  $("#paper").value = b.dataset.p; $("#paper").dispatchEvent(new Event("change"));
+});
 $("#makeCells").onclick = async () => {
-  if (S.hasCells && !S.cellsStale){
-    // same drawing: just remake with the chosen pattern
-    if (!(await ask("Make the cells again with this pattern and size? Your splits and merges will be replaced.", "Make cells"))) return;
+  if (S.hasCells){
+    // start over: remake every cell with the chosen pattern
+    if (!(await ask("Make all the cells again from scratch with this pattern and size? Your splits, merges, smoothing and moved marks will be replaced. (To keep them, just open the Cells tab: it only updates what changed.)", "Remake all"))) return;
     S.cellsStale = true;
     snapshot(); await work("Cutting cells…", async () => { makeCellsNow(); renderAreas(); }); setMode("cells"); return;
   }
@@ -1825,7 +3202,7 @@ $("#thrDown").onclick = () => thrStep(-12);   // lighter: fewer pixels count as 
 $("#thrUp").onclick = () => thrStep(12);
 $("#showChanges").onchange = () => render();
 $("#resetP").onclick = () => { if (S) applyDrawingParams({...DEFAULT_P}); };
-const cmpOn = () => { if (!S || !srcImg) return; cx.fillStyle="#fff"; cx.fillRect(0,0,S.W,S.H); cx.drawImage(srcImg,0,0,S.W,S.H); };
+const cmpOn = () => { if (!S || !srcImg) return; const cr=usedCrop(); cx.fillStyle="#fff"; cx.fillRect(0,0,S.W,S.H); cx.drawImage(srcImg,cr.x,cr.y,cr.w,cr.h,0,0,S.W,S.H); };
 const cmpOff = () => { if (S) render(); };
 $("#compare").addEventListener("pointerdown", e => { e.preventDefault(); cmpOn(); });
 for (const ev of ["pointerup","pointerleave","pointercancel"]) $("#compare").addEventListener(ev, cmpOff);
@@ -1851,6 +3228,7 @@ const ILLUS = {
   fabric:"clothing and fabric → a few bold folds, seams and highlights instead of woven texture or tiny patterns",
 };
 const DETAIL = {
+  calm:    {n:"about 300–500", extra:"Keep the scene's detail, but draw every part of it with thick, chunky shapes, like a relaxing adult coloring book drawn with a fat marker: nothing thin, narrow or spindly anywhere.", calm:true},
   simple:  {n:"about 150–250", extra:"Favor bold, larger shapes; leave out minor details."},
   balanced:{n:"about 300–500", extra:"Keep the main details as clear, deliberate shapes."},
   detailed:{n:"about 500–800", extra:"Include more of the scene's detail, but every shape must still be a clean, deliberate shape."},
@@ -1863,10 +3241,18 @@ function buildPrompt(){
   t += "Stay faithful to the photo: same composition, perspective and proportions, clearly recognizable as this exact scene.";
   if (keep) t += ` Keep ${keep} realistic and recognizable: real proportions, pose and features, with real light and shadow rendered as clean black and white shapes (not a cartoon, not a flat silhouette).`;
   t += " Take light and dark from the photo: shadows and dark colors become black, highlights and light colors become white.\n\n";
-  if (items.length) t += "Redraw these busy areas as clean illustrated patterns, in the right place and perspective, with the right overall darkness:\n" + items.map(x=>"- "+x).join("\n") + "\n\n";
+  if (items.length) t += "Redraw these busy areas as clean illustrated patterns, in the right place and perspective, with the right overall darkness:\n" + items.map(x=>"- "+x).join("\n") + "\n" + (det.calm ? "Draw these patterns with thick, bold pieces and wide gaps between them, never thin strokes or fine repeated marks.\n" : "") + "\n";
   t += `Detail level: ${det.n} distinct black shapes across the whole image. ${det.extra} No large empty areas, black or white, but no texture either.\n\n`;
-  t += "Make it comfortable to paint: no black shape smaller than a fingernail and no white gap thinner than 2mm at full-page size. No tiny specks, hairlines or detached crumbs. It should be obvious at a glance which areas are black and which are white.\n\n";
-  t += "No text, letters, logos, signatures, border or frame. Same aspect ratio as the photo, high resolution (at least 3000 pixels wide).";
+  if (det.calm){
+    t += "Make it calm and easy to paint, at full-page size: every black shape and every black line at least 3 mm thick at its narrowest point, every white gap at least 3 mm wide, and nothing smaller than a fingernail. Thicken outlines, branches, stripes, edges and small features rather than removing them. Use smooth, gently curving edges rather than jagged or spiky ones. No hairlines, sharp points, tapering slivers, tiny specks or detached crumbs. It should be obvious at a glance which areas are black and which are white.\n\n";
+  } else {
+    t += "Make it comfortable to paint: no black shape smaller than a fingernail and no white gap thinner than 2mm at full-page size. No tiny specks, hairlines or detached crumbs. It should be obvious at a glance which areas are black and which are white.\n\n";
+  }
+  t += "Keep any text, signs or lettering that appear in the photo, drawn as clean, bold shapes, but don't add any new text, signature, border or frame.\n\n";
+  // the page's printable shape, so the drawing fills the page without cropping or empty bands
+  const r = pageAR(true), named = [[3,2],[4,3],[5,4],[7,5],[8,5],[5,3],[16,9]].reduce((b,q) => Math.abs(q[0]/q[1]-r) < Math.abs(b[0]/b[1]-r) ? q : b);
+  const longPx = 1536, shortPx = named[0]===3 && named[1]===2 ? 1024 : Math.round(longPx / r / 8) * 8;   // 1536 × 1024 is one of ChatGPT's own sizes
+  t += `Image shape: ${named[0]}:${named[1]}, to match the printed page. If the photo is wider than it is tall, make it ${longPx} × ${shortPx} pixels (landscape); if it's taller than wide, make it ${shortPx} × ${longPx} (portrait). Keep the composition, extending or trimming the edges of the scene slightly so the illustration fills the whole frame edge to edge.`;
   $("#promptText").value = t; return t;
 }
 $("#pDetail").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; $$("#pDetail button").forEach(x=>x.classList.toggle("on",x===b)); buildPrompt(); });
@@ -1887,7 +3273,7 @@ $("#tint").onchange = render;
 $("#cellTool").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; cellTool=b.dataset.t;
   $$("#cellTool button").forEach(x=>x.classList.toggle("on",x===b));
   $("#marksPanel").style.display = cellTool==="marks" ? "block" : "none"; $("#cellsPanel").style.display = cellTool==="marks" ? "none" : "block";
-  if (S){ S.sel.clear(); updateSel(); setMarkSel(0); render(); } });
+  endSplitBar(); if (S){ S.sel.clear(); updateSel(); setMarkSel(0); render(); } });
 $("#markStyle").addEventListener("click", e => { const b=e.target.closest("button"); if (!b || !S) return; S.markStyle=b.dataset.v;
   $$("#markStyle button").forEach(x=>x.classList.toggle("on",x===b)); markDirty(); redrawMarks(); });
 $("#markDel").onclick = () => { if (!markSel) return; snapshot(); S.marks[markSel] = -1; setMarkSel(0); toast("Mark deleted. Tap inside the cell to add one back."); };
@@ -1905,7 +3291,8 @@ $("#markBar").addEventListener("click", e => {
 $("#resetMarks").onclick = async () => { if (!S || !Object.keys(S.marks).length) return;
   if (!(await ask("Put every mark back in its automatic spot? Moved and deleted marks are reset.", "Reset"))) return;
   snapshot(); S.marks = {}; setMarkSel(0); };
-$("#undo1").onclick = $("#undo2").onclick = $("#undo3").onclick = $("#undoFab").onclick = () => undo();
+$("#undo1").onclick = $("#undo2").onclick = $("#undo3").onclick = $("#undo1").onclick = $("#undo2").onclick = $("#undo3").onclick = $("#undoFab").onclick = () => undo();
+$("#redoFab").onclick = () => redo();
 setTool("fill");
 
 (async () => {
@@ -1921,6 +3308,56 @@ setTool("fill");
   }
 })();
 syncTB();
+
+/* ---------------- usage log ----------------
+   A private record of how the tool gets used (which buttons and tools, how long things take, any
+   errors), so we can see later what to streamline. It's saved with your pictures in your own
+   storage (one small record per visit, no images), and nothing is sent anywhere else. */
+const usage = { id: "usage_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), t0: Date.now(), ev: [], counts: {}, dirty: false, saving: false };
+function track(name, detail){
+  try {
+    usage.counts[name] = (usage.counts[name]||0) + 1;
+    if (usage.ev.length < 800) usage.ev.push([Math.round((Date.now()-usage.t0)/1000), name, detail===undefined ? null : String(detail).slice(0,60)]);
+    usage.dirty = true;
+  } catch(e){}
+}
+async function flushUsage(){
+  if (!store || !usage.dirty || usage.saving) return;
+  usage.saving = true; usage.dirty = false;
+  try {
+    await store.db.collection("data/users/"+store.uid).doc(usage.id).set({
+      kind: "pbn-usage", started: usage.t0, updated: Date.now(), seconds: Math.round((Date.now()-usage.t0)/1000),
+      device: (matchMedia("(pointer:coarse)").matches ? "touch" : "mouse") + " " + innerWidth + "x" + innerHeight,
+      counts: usage.counts, events: usage.ev });
+  } catch(e){ usage.dirty = true; }
+  usage.saving = false;
+}
+setInterval(flushUsage, 20000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState==="hidden"){ track("hidden"); flushUsage(); } });
+// every button press, named by what it is
+document.addEventListener("click", e => {
+  if (!e.isTrusted) return;          // the toolbar pressing hidden buttons for itself doesn't count
+  const b = e.target.closest("button, .proj, input[type=checkbox], select"); if (!b) return;
+  const d = b.dataset || {};
+  const key = b.id || (d.t && "tool:"+d.t) || (d.mode && "tab:"+d.mode) || (d.c && "crop:"+d.c) || (d.g && "gap:"+d.g) || (d.f && "fix:"+d.f)
+    || (d.v && (b.parentElement && b.parentElement.id || "seg")+":"+d.v) || (b.classList.contains("tbMore") && "more:"+mode) || (b.classList.contains("proj") && "openPicture")
+    || (b.textContent||"").trim().slice(0,24);
+  track("tap", key);
+}, true);
+addEventListener("error", e => track("error", (e.message||"")+" @"+(e.lineno||"")));
+addEventListener("unhandledrejection", e => track("error", String(e.reason && e.reason.message || e.reason)));
+// how long the slow steps take, and the main edits
+{ const _work = work; work = async (msg, fn) => { const t=performance.now(); const r = await _work(msg, fn); track("work", msg.replace(/[“”"].*?[“”"]/g,"").slice(0,30)+" "+Math.round(performance.now()-t)+"ms"); return r; }; }
+{ const _ft = finishTouch; finishTouch = () => { const g = touchG; if (g) track("stroke", drawTool + (g.bold ? "" : "")); _ft(); }; }
+{ const _fl = finishLine; finishLine = () => { track("line", drawTool); _fl(); }; }
+{ const _u = undo; undo = () => { track("undo", mode); _u(); }; }
+{ const _r = redo; redo = () => { track("redo", mode); _r(); }; }
+{ const _rt = removeThinAt; removeThinAt = (x,y) => { track("removeLine"); _rt(x,y); }; }
+{ const _sm = setMode; setMode = m => { if (m!==mode) track("mode", m); _sm(m); }; }
+// Safari's own pinch gestures: blocked everywhere (the canvas does its own zooming with pointer events)
+for (const ev of ["gesturestart","gesturechange","gestureend"]) document.addEventListener(ev, e => e.preventDefault(), {passive:false});
+document.addEventListener("touchmove", e => { if (e.touches.length > 1 && !e.target.closest("#vp")) e.preventDefault(); }, {passive:false});
+track("open", (matchMedia("(pointer:coarse)").matches ? "touch" : "mouse"));
 </script>
 </body>
 </html>
